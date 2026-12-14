@@ -32,7 +32,7 @@ of interest.
   Leave to Remain (ILR) in the United Kingdom (UK) or for British citizenship. It was built using
   the Flutter framework and written in Dart.
   
-- [Oftly](https://github.com/ASPTechInc/Oftly) – An Expo, React Native and TypeScript
+- [Oftly](https://github.com/ASPTechInc/Oftly) - An Expo, React Native and TypeScript
   application for logging recurring symptoms or events.
   
 - [NovaDesign-app](https://github.com/ASPTechInc/NovaDesign-app) - An Java application that allows
