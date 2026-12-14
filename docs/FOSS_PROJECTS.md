@@ -3,9 +3,10 @@
 A selection of other free open-source software (FOSS) projects created by the developer that may be
 of interest.
 
-- [ClearNet ](https://github.com/ASPTechInc/ClearNet) - A Dart-based content control application
-  that blocks harmful website content, restricts applications and prevents unauthorised application
-  removal. It uses the Flutter framework.
+- [ClearNet ](https://github.com/ASPTechInc/ClearNet) - _This repository (included for reference)_
+
+  A Dart-based content control application that blocks harmful website content, restricts
+  applications and prevents unauthorised application removal. It uses the Flutter framework.
 
 - [Daymark](https://github.com/ASPTechInc/Daymark) - A privacy-focused day counter for Android
   written in Kotlin that tracks the number of days since or until a specific event for
