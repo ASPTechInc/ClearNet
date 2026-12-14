@@ -32,7 +32,10 @@ of interest.
   quiz application prepares applicants for the LITUK test which is a requirement for the Indefinite
   Leave to Remain (ILR) in the United Kingdom (UK) or for British citizenship. It was built using
   the Flutter framework and written in Dart.
-
+  
+- [Oftly](https://github.com/ASPTechInc/Oftly) – An Expo, React Native and TypeScript
+  application for logging recurring symptoms or events.
+  
 - [NovaDesign-app](https://github.com/ASPTechInc/NovaDesign-app) - An Java application that allows
   users to create and share designs for their homes.
 
