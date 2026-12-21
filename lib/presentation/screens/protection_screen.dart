@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 // Project imports:
+import 'package:clearnet/data/controllers/protection_pause_controller.dart';
 import 'package:clearnet/data/controllers/vpn_controller.dart';
 import 'package:clearnet/data/services/app_nav_service.dart';
 import 'package:clearnet/data/services/app_tour_service.dart';
@@ -32,6 +33,8 @@ class _ProtectionScreenState extends State<ProtectionScreen>
   final GlobalKey _protectionSwitchKey = GlobalKey();
   final GlobalKey _activityCardKey = GlobalKey();
   Timer? _tourTimer;
+  // Reloads the pause status when the pause ends
+  Timer? _pauseTimer;
 
   final _prefs = SharedPreferencesAsync();
   bool _isBlockingEnabled = false;
@@ -47,6 +50,7 @@ class _ProtectionScreenState extends State<ProtectionScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     AppTourManager.permissionsCheckNotifier.addListener(_onPermissionsUpdated);
+    ProtectionPauseController.statusNotifier.addListener(_onPauseChanged);
     unawaited(_loadData());
 
     // Attempt starting the app tour once the initial frame is drawn
@@ -58,6 +62,8 @@ class _ProtectionScreenState extends State<ProtectionScreen>
   @override
   void dispose() {
     _tourTimer?.cancel();
+    _pauseTimer?.cancel();
+    ProtectionPauseController.statusNotifier.removeListener(_onPauseChanged);
     AppTourManager.permissionsCheckNotifier.removeListener(
       _onPermissionsUpdated,
     );
@@ -69,8 +75,26 @@ class _ProtectionScreenState extends State<ProtectionScreen>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       _checkAndStartAppTour();
+      unawaited(ProtectionPauseController.getStatus());
     }
   }
+
+  void _onPauseChanged() {
+    _pauseTimer?.cancel();
+    final until = ProtectionPauseController.statusNotifier.value.pausedUntil;
+    if (until != null) {
+      _pauseTimer = Timer(
+        until.difference(DateTime.now()) + const Duration(seconds: 1),
+        () => unawaited(ProtectionPauseController.getStatus()),
+      );
+    }
+    if (mounted) setState(() {});
+  }
+
+  /// Blocking is on but paused from Settings.
+  bool get _isPaused =>
+      _isBlockingEnabled &&
+      ProtectionPauseController.statusNotifier.value.isPaused;
 
   void _onPermissionsUpdated() {
     _checkAndStartAppTour();
@@ -106,6 +130,7 @@ class _ProtectionScreenState extends State<ProtectionScreen>
     final monthlyApp = await StatsManager.getMonthlyAppsCount();
 
     final isEnabled = await _prefs.getBool('is_blocking_enabled') ?? false;
+    unawaited(ProtectionPauseController.getStatus());
     // The VPN does not survive a reboot or app update, so restart it if needed
     if (isEnabled) unawaited(VpnController.startVpn());
 
@@ -248,7 +273,11 @@ class _ProtectionScreenState extends State<ProtectionScreen>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _isBlockingEnabled
+                      _isPaused
+                          ? 'Blocking paused for '
+                                '${Constants.protectionPauseDurationMinutes} '
+                                'minutes'
+                          : _isBlockingEnabled
                           ? 'Blocking active'
                           : 'Blocking paused',
                       style: TextStyle(
@@ -264,7 +293,13 @@ class _ProtectionScreenState extends State<ProtectionScreen>
                       ),
                     ),
                     Text(
-                      _isBlockingEnabled
+                      _isPaused
+                          ? 'Paused for up to '
+                                '${Constants.protectionPauseDurationMinutes} '
+                                'minutes.\n'
+                                'Blocking will automatically turn back on '
+                                'afterwards.'
+                          : _isBlockingEnabled
                           ? 'Your device is protected.'
                           : 'Websites and apps are not being blocked.',
                       style: const TextStyle(fontSize: 12),

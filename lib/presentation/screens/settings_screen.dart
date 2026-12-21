@@ -18,6 +18,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 // Project imports:
+import 'package:clearnet/data/controllers/protection_pause_controller.dart';
 import 'package:clearnet/data/controllers/uninstall_protection_controller.dart';
 import 'package:clearnet/data/controllers/vpn_controller.dart';
 import 'package:clearnet/data/services/app_lock_service.dart';
@@ -53,7 +54,10 @@ class _SettingsScreenState extends State<SettingsScreen>
   final GlobalKey _dnsKey = GlobalKey();
   final GlobalKey _replayTourKey = GlobalKey();
   Timer? _tourTimer;
+  Timer? _pauseTimer;
 
+  bool _isBlockingEnabled = false;
+  PauseStatus _pauseStatus = const PauseStatus();
   bool _appLockEnabled = false;
   int _appLockTimeoutSeconds = AppLockService.defaultTimeoutSeconds;
   bool _lockSettingsEnabled = false;
@@ -85,6 +89,7 @@ class _SettingsScreenState extends State<SettingsScreen>
   @override
   void dispose() {
     _tourTimer?.cancel();
+    _pauseTimer?.cancel();
     AppTourManager.permissionsCheckNotifier.removeListener(
       _onPermissionsUpdated,
     );
@@ -151,6 +156,10 @@ class _SettingsScreenState extends State<SettingsScreen>
     final lockTimeout = await AppLockService.getTimeoutSeconds();
     final isAdminActive =
         await UninstallProtectionController.isDeviceAdminActive();
+    final isBlockingEnabled =
+        await _prefs.getBool('is_blocking_enabled') ?? false;
+    final pauseStatus = await ProtectionPauseController.getStatus();
+    _schedulePauseRefresh(pauseStatus);
     _dnsController.text = customDns;
     _updateSelectedDnsPresetId(customDns);
     if (!mounted) return;
@@ -162,7 +171,99 @@ class _SettingsScreenState extends State<SettingsScreen>
       _lockSettingsEnabled = lockSettings;
       _currentDisguise = disguise;
       _appLockTimeoutSeconds = lockTimeout;
+      _isBlockingEnabled = isBlockingEnabled;
+      _pauseStatus = pauseStatus;
     });
+  }
+
+  void _schedulePauseRefresh(PauseStatus status) {
+    _pauseTimer?.cancel();
+    final until = status.pausedUntil;
+    if (until == null) return;
+    _pauseTimer = Timer(
+      until.difference(DateTime.now()) + const Duration(seconds: 1),
+      () => unawaited(_loadSettings()),
+    );
+  }
+
+  String _formatDateTime(DateTime time) {
+    final localisations = MaterialLocalizations.of(context);
+    final clock = localisations.formatTimeOfDay(
+      TimeOfDay.fromDateTime(time),
+      alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+    );
+    final now = DateTime.now();
+    final isToday =
+        time.year == now.year && time.month == now.month && time.day == now.day;
+    return isToday ? clock : '${localisations.formatMediumDate(time)}, $clock';
+  }
+
+  String _pauseSubtitle() {
+    final pausedUntil = _pauseStatus.pausedUntil;
+    final nextAllowedAt = _pauseStatus.nextAllowedAt;
+    if (pausedUntil != null) {
+      return 'Paused until ${_formatDateTime(pausedUntil)}. Tap to turn '
+          'blocking back on now.';
+    }
+    if (!_isBlockingEnabled) return 'Blocking is off';
+    if (nextAllowedAt != null) {
+      return 'Used recently. Available again ${_formatDateTime(nextAllowedAt)}';
+    }
+    return 'Turn blocking off for ${Constants.protectionPauseDurationMinutes} '
+        'minutes. This can only be done once every '
+        '${Constants.protectionPauseCooldownDays} days.';
+  }
+
+  Future<void> _onPauseTapped() async {
+    if (_pauseStatus.isPaused) {
+      await ProtectionPauseController.resume();
+      await _loadSettings();
+      return;
+    }
+
+    final confirmed =
+        await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('Pause protection?'),
+            content: const Text(
+              'Websites and apps will not be blocked for the next '
+              '${Constants.protectionPauseDurationMinutes} minutes. '
+              'Blocking will automatically turn back on.\n\n'
+              'You can only do this once every '
+              '${Constants.protectionPauseCooldownDays} days.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: const Text('Cancel'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: const Text(
+                  'Pause for '
+                  '${Constants.protectionPauseDurationMinutes} minutes',
+                ),
+              ),
+            ],
+          ),
+        ) ??
+        false;
+    if (!confirmed) return;
+
+    final result = await ProtectionPauseController.pause();
+    await _loadSettings();
+    if (!mounted || result == PauseResult.paused) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          result == PauseResult.cooldown
+              ? 'Protection can only be paused once every '
+                    '${Constants.protectionPauseCooldownDays} days'
+              : 'Blocking is off, so there is nothing to pause',
+        ),
+      ),
+    );
   }
 
   Future<void> _changeAppLockTimeout(int? seconds) async {
@@ -1095,6 +1196,26 @@ class _SettingsScreenState extends State<SettingsScreen>
                 ),
               ),
             ),
+          // Pause protection
+          ListTile(
+            leading: Icon(
+              _pauseStatus.isPaused
+                  ? Icons.play_circle_outline
+                  : Icons.pause_circle_outline,
+            ),
+            title: Text(
+              _pauseStatus.isPaused
+                  ? 'Protection paused'
+                  : 'Pause protection for '
+                        '${Constants.protectionPauseDurationMinutes} minutes',
+            ),
+            subtitle: Text(_pauseSubtitle()),
+            enabled:
+                _pauseStatus.isPaused ||
+                (_isBlockingEnabled && _pauseStatus.canPause),
+            onTap: _onPauseTapped,
+          ),
+
           // Disguise mode
           AppTourManager.appTourItem(
             key: _disguiseKey,

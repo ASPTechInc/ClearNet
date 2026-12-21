@@ -338,6 +338,12 @@ class SafeVpnService : VpnService(), Runnable {
         val question = DnsPacket.parseQuestion(query) ?: return
         val domain = question.name
 
+        // While paused every lookup is forwarded unfiltered
+        if (ProtectionPause.isPaused(this)) {
+            forwarders?.execute { forward(packet, udp, query, question) }
+            return
+        }
+
         if (shouldBlockDomain(domain) || domain in DnsPacket.DOH_HOSTS) {
             Log.i(TAG, "Blocked DNS lookup: $domain")
             // Browsers look up A, AAAA and HTTPS records together; count the site once

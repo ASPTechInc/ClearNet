@@ -129,7 +129,7 @@ class AppBlockService : AccessibilityService() {
         // how changes made in the app are picked up; the file is only read
         // again after it changes.
         val data = DataStoreReader.readDataCached(this)
-        if (!data.isBlockingEnabled) return
+        if (!data.isBlockingEnabled || ProtectionPause.isPaused(this)) return
 
         // Block apps
         if (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {

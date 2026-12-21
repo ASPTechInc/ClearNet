@@ -8,8 +8,6 @@ class Constants {
   static const String appName = 'ClearNet';
   static const String appCalculatorDisguiseName = 'Calculator';
   static const String appNotesDisguiseName = 'Notes';
-  // The Android side reads the next three keys and blockedAppsKey by name
-  // (DataStoreReader.kt), so renaming them breaks the VPN and app blocking
   static const String blocklistKey = 'blocked_sites';
   static const String keywordsKey = 'blocked_keywords';
   static const String whitelistKey = 'whitelisted_sites';
@@ -22,6 +20,9 @@ class Constants {
   static const String blockedAppsKey = 'blocked_apps';
   static const String blockedWebsitesCountKey = 'blocked_websites_count';
   static const String blockedAppsCountKey = 'blocked_apps_count';
+
+  static const int protectionPauseDurationMinutes = 5;
+  static const int protectionPauseCooldownDays = 3;
 
   static const String weeklyWebsitesCountKey = 'weekly_websites_count';
   static const String weeklyAppsCountKey = 'weekly_apps_count';

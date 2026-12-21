@@ -183,6 +183,16 @@ class MainActivity : FlutterActivity() {
                     UninstallGuard.allowProtectedScreens()
                     result.success(true)
                 }
+                "pauseProtection" -> {
+                    result.success(ProtectionPause.pause(this).name)
+                }
+                "resumeProtection" -> {
+                    ProtectionPause.resume(this)
+                    result.success(true)
+                }
+                "getPauseStatus" -> {
+                    result.success(ProtectionPause.status(this))
+                }
                 "closeApp" -> {
                     // Ends the activity and removes it from recents, so the next
                     // launch starts fresh (and asks for the app PIN if set)
