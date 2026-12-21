@@ -10,37 +10,44 @@ import org.junit.Test
 
 class ProtectionPauseTest {
     private val now = 1_800_000_000_000L
+    private val fiveMinutes = 5 * 60 * 1000L
 
     @Test
-    fun pausedUntilTheEndTime() {
-        val until = now + ProtectionPause.PAUSE_MS
-        assertTrue(ProtectionPause.isPaused(until, now))
-        assertTrue(ProtectionPause.isPaused(until, until - 1))
-        assertFalse(ProtectionPause.isPaused(until, until))
-        assertFalse(ProtectionPause.isPaused(0L, now))
+    fun pausedFromTheStartUntilTheEnd() {
+        val until = now + fiveMinutes
+        assertTrue(ProtectionPause.isPaused(now, until, now))
+        assertTrue(ProtectionPause.isPaused(now, until, until - 1))
+        assertFalse(ProtectionPause.isPaused(now, until, until))
+        assertFalse(ProtectionPause.isPaused(0L, 0L, now))
     }
 
     @Test
-    fun clockSetBackDoesNotStretchThePause() {
-        val until = now + ProtectionPause.PAUSE_MS
-        assertFalse(ProtectionPause.isPaused(until, now - 60_000))
+    fun clockSetBackEndsThePause() {
+        assertFalse(ProtectionPause.isPaused(now, now + fiveMinutes, now - 1))
     }
 
     @Test
     fun firstPauseIsAllowed() {
         assertTrue(ProtectionPause.canPause(0L, now))
-        assertEquals(0L, ProtectionPause.nextAllowedAt(0L))
     }
 
     @Test
-    fun nextPauseOnlyAfterThreeDays() {
-        val last = now - ProtectionPause.COOLDOWN_MS + 1
-        assertFalse(ProtectionPause.canPause(last, now))
-        assertTrue(ProtectionPause.canPause(now - ProtectionPause.COOLDOWN_MS, now))
+    fun nextPauseOnlyFromTheSavedTime() {
+        assertFalse(ProtectionPause.canPause(now + 1, now))
+        assertTrue(ProtectionPause.canPause(now, now))
     }
 
     @Test
-    fun lastPauseInTheFutureIsNotAllowed() {
-        assertFalse(ProtectionPause.canPause(now + 60_000, now))
+    fun pauseLengthIsKeptWithinLimits() {
+        assertEquals(fiveMinutes, ProtectionPause.clampPause(fiveMinutes))
+        assertEquals(ProtectionPause.MIN_PAUSE_MS, ProtectionPause.clampPause(0L))
+        assertEquals(ProtectionPause.MAX_PAUSE_MS, ProtectionPause.clampPause(Long.MAX_VALUE))
+    }
+
+    @Test
+    fun cooldownIsAtLeastADay() {
+        val threeDays = 3 * 24 * 60 * 60 * 1000L
+        assertEquals(threeDays, ProtectionPause.clampCooldown(threeDays))
+        assertEquals(ProtectionPause.MIN_COOLDOWN_MS, ProtectionPause.clampCooldown(0L))
     }
 }

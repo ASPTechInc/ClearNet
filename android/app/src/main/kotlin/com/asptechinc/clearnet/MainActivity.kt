@@ -184,7 +184,14 @@ class MainActivity : FlutterActivity() {
                     result.success(true)
                 }
                 "pauseProtection" -> {
-                    result.success(ProtectionPause.pause(this).name)
+                    // Lengths come from Constants.dart, so both sides agree
+                    val durationMs = call.argument<Number>("durationMs")?.toLong()
+                    val cooldownMs = call.argument<Number>("cooldownMs")?.toLong()
+                    if (durationMs == null || cooldownMs == null) {
+                        result.error("BAD_ARGS", "durationMs and cooldownMs are required", null)
+                    } else {
+                        result.success(ProtectionPause.pause(this, durationMs, cooldownMs).name)
+                    }
                 }
                 "resumeProtection" -> {
                     ProtectionPause.resume(this)

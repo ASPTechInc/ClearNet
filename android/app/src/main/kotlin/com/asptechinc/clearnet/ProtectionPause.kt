@@ -6,58 +6,73 @@ package com.asptechinc.clearnet
 import android.content.Context
 
 /**
- * Lets the user turn blocking off for five minutes, at most once every three
- * days. The VPN and the accessibility service check [isPaused] as they run,
- * so blocking comes back by itself when the time is up, even if the app was
- * closed in the meantime.
+ * Lets the user turn blocking off for a short time, at most once per
+ * cooldown. Both lengths come from the Flutter side (Constants.dart) with
+ * each pause, and are kept within [MIN_PAUSE_MS]..[MAX_PAUSE_MS] and at least
+ * [MIN_COOLDOWN_MS]. The VPN and the accessibility service check [isPaused]
+ * as they run, so blocking comes back by itself when the time is up, even if
+ * the app was closed in the meantime.
  *
- * Times are wall-clock milliseconds, so the three days survive a restart.
- * A pause that ends more than five minutes from now is ignored, so setting
- * the clock back cannot stretch it out. Setting the clock forward to get a
- * pause early leaves the next one even further away once the clock is put back.
+ * The start, end and next allowed time of a pause are saved when it starts,
+ * so a pause keeps its lengths even if an update changes them. Times are
+ * wall-clock milliseconds, so the cooldown survives a restart. A clock set
+ * back before the pause started ends the pause, so it cannot be stretched
+ * out. Setting the clock forward to get a pause early leaves the next one
+ * even further away once the clock is put back.
  */
 object ProtectionPause {
     private const val PREFS = "clearnet_pause"
+    private const val KEY_PAUSED_AT = "paused_at"
     private const val KEY_PAUSED_UNTIL = "paused_until"
-    private const val KEY_LAST_PAUSE = "last_pause_at"
+    private const val KEY_NEXT_ALLOWED_AT = "next_allowed_at"
 
-    const val PAUSE_MS = 5 * 60 * 1000L
-    const val COOLDOWN_MS = 3 * 24 * 60 * 60 * 1000L
+    const val MIN_PAUSE_MS = 60 * 1000L
+    const val MAX_PAUSE_MS = 60 * 60 * 1000L
+    const val MIN_COOLDOWN_MS = 24 * 60 * 60 * 1000L
 
     enum class Result { PAUSED, COOLDOWN, BLOCKING_OFF }
 
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    internal fun isPaused(pausedUntil: Long, now: Long): Boolean =
-        now < pausedUntil && pausedUntil - now <= PAUSE_MS
+    internal fun isPaused(pausedAt: Long, pausedUntil: Long, now: Long): Boolean =
+        now in pausedAt until pausedUntil
 
-    /** When the next pause may start, or 0 if one may start now. */
-    internal fun nextAllowedAt(lastPauseAt: Long): Long =
-        if (lastPauseAt == 0L) 0L else lastPauseAt + COOLDOWN_MS
+    internal fun canPause(nextAllowedAt: Long, now: Long): Boolean = now >= nextAllowedAt
 
-    internal fun canPause(lastPauseAt: Long, now: Long): Boolean =
-        now >= nextAllowedAt(lastPauseAt)
+    internal fun clampPause(durationMs: Long) = durationMs.coerceIn(MIN_PAUSE_MS, MAX_PAUSE_MS)
 
-    fun isPaused(context: Context): Boolean =
-        isPaused(prefs(context).getLong(KEY_PAUSED_UNTIL, 0L), System.currentTimeMillis())
+    internal fun clampCooldown(cooldownMs: Long) = cooldownMs.coerceAtLeast(MIN_COOLDOWN_MS)
 
-    /** Starts a five-minute pause if blocking is on and the last one was three or more days ago. */
+    fun isPaused(context: Context): Boolean {
+        val prefs = prefs(context)
+        return isPaused(
+            prefs.getLong(KEY_PAUSED_AT, 0L),
+            prefs.getLong(KEY_PAUSED_UNTIL, 0L),
+            System.currentTimeMillis(),
+        )
+    }
+
+    /**
+     * Starts a pause of [durationMs] if blocking is on and the cooldown from
+     * the last pause is over. The next pause may start [cooldownMs] after this one.
+     */
     @Synchronized
-    fun pause(context: Context): Result {
+    fun pause(context: Context, durationMs: Long, cooldownMs: Long): Result {
         if (!DataStoreReader.readData(context).isBlockingEnabled) return Result.BLOCKING_OFF
         val prefs = prefs(context)
         val now = System.currentTimeMillis()
-        if (!canPause(prefs.getLong(KEY_LAST_PAUSE, 0L), now)) return Result.COOLDOWN
+        if (!canPause(prefs.getLong(KEY_NEXT_ALLOWED_AT, 0L), now)) return Result.COOLDOWN
         // commit, not apply: the pause must be saved before it is reported as started
         prefs.edit()
-            .putLong(KEY_LAST_PAUSE, now)
-            .putLong(KEY_PAUSED_UNTIL, now + PAUSE_MS)
+            .putLong(KEY_PAUSED_AT, now)
+            .putLong(KEY_PAUSED_UNTIL, now + clampPause(durationMs))
+            .putLong(KEY_NEXT_ALLOWED_AT, now + clampCooldown(cooldownMs))
             .commit()
         return Result.PAUSED
     }
 
-    /** Ends a pause early. It still counts towards the three days. */
+    /** Ends a pause early. The cooldown still runs from when it started. */
     fun resume(context: Context) {
         prefs(context).edit().putLong(KEY_PAUSED_UNTIL, 0L).commit()
     }
@@ -67,10 +82,11 @@ object ProtectionPause {
         val prefs = prefs(context)
         val now = System.currentTimeMillis()
         val pausedUntil = prefs.getLong(KEY_PAUSED_UNTIL, 0L)
-        val nextAllowed = nextAllowedAt(prefs.getLong(KEY_LAST_PAUSE, 0L))
+        val nextAllowed = prefs.getLong(KEY_NEXT_ALLOWED_AT, 0L)
         return mapOf(
-            "pausedUntil" to if (isPaused(pausedUntil, now)) pausedUntil else 0L,
-            "nextAllowedAt" to if (now >= nextAllowed) 0L else nextAllowed,
+            "pausedUntil" to
+                if (isPaused(prefs.getLong(KEY_PAUSED_AT, 0L), pausedUntil, now)) pausedUntil else 0L,
+            "nextAllowedAt" to if (canPause(nextAllowed, now)) 0L else nextAllowed,
         )
     }
 }

@@ -252,6 +252,9 @@ void main() {
     await settle(tester);
     tabHistory.clear();
 
+    // Centre it, so it is not left under the bottom navigation bar
+    await Scrollable.ensureVisible(tester.element(replayTile), alignment: 0.5);
+    await settle(tester);
     await tester.tap(replayTile);
     await settle(tester);
 
@@ -312,6 +315,12 @@ void main() {
         // The Settings page itself (see the test above)
         scrollable: find.byType(Scrollable).first,
       );
+      // Centre it, so it is not left under the bottom navigation bar
+      await Scrollable.ensureVisible(
+        tester.element(replayTile),
+        alignment: 0.5,
+      );
+      await settle(tester);
       await tester.tap(replayTile);
       await settle(tester);
       await waitForTooltip(tester);

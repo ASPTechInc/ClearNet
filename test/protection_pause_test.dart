@@ -25,11 +25,13 @@ void main() {
 
   const channel = MethodChannel(Constants.methodChannelName);
   final calls = <String>[];
+  Object? pauseArguments;
   var status = <String, int>{'pausedUntil': 0, 'nextAllowedAt': 0};
   var pauseResult = 'PAUSED';
 
   setUp(() async {
     calls.clear();
+    pauseArguments = null;
     status = {'pausedUntil': 0, 'nextAllowedAt': 0};
     pauseResult = 'PAUSED';
     await SharedPreferencesAsync().clear();
@@ -48,6 +50,7 @@ void main() {
             case 'getPauseStatus':
               return status;
             case 'pauseProtection':
+              pauseArguments = call.arguments;
               if (pauseResult == 'PAUSED') {
                 final until = DateTime.now()
                     .add(ProtectionPauseController.pauseDuration)
@@ -85,6 +88,18 @@ void main() {
       expect(ProtectionPauseController.statusNotifier.value.isPaused, isTrue);
     });
 
+    test('sends the lengths from Constants', () async {
+      await ProtectionPauseController.pause();
+      expect(pauseArguments, {
+        'durationMs': const Duration(
+          minutes: Constants.protectionPauseDurationMinutes,
+        ).inMilliseconds,
+        'cooldownMs': const Duration(
+          days: Constants.protectionPauseCooldownDays,
+        ).inMilliseconds,
+      });
+    });
+
     test('maps the Android results', () async {
       expect(await ProtectionPauseController.pause(), PauseResult.paused);
       pauseResult = 'COOLDOWN';
@@ -104,6 +119,9 @@ void main() {
     }) async {
       await SharedPreferencesAsync().setBool('is_blocking_enabled', blocking);
       await tester.pumpWidget(const MaterialApp(home: SettingsScreen()));
+      await tester.pumpAndSettle();
+      // The tile is below the top of the list, so bring it fully on screen
+      await tester.ensureVisible(tile());
       await tester.pumpAndSettle();
     }
 

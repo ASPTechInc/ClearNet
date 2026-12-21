@@ -26,8 +26,10 @@ enum PauseResult { paused, cooldown, blockingOff }
 
 /// Talks to the Android side that turns blocking off for
 /// [ProtectionPauseController.pauseDuration], at most once every
-/// [ProtectionPauseController.cooldown]. Android keeps the times, so blocking
-/// comes back on its own even if the app is closed.
+/// [ProtectionPauseController.cooldown]. Both are sent with each pause, so
+/// Constants is the only place to change them. Android keeps the times, so
+/// blocking comes back on its own even if the app is closed. It also keeps
+/// the pause to 1-60 minutes and the cooldown to at least a day.
 class ProtectionPauseController {
   static const platform = MethodChannel(Constants.methodChannelName);
 
@@ -57,7 +59,10 @@ class ProtectionPauseController {
   }
 
   static Future<PauseResult> pause() async {
-    final result = await platform.invokeMethod<String>('pauseProtection');
+    final result = await platform.invokeMethod<String>('pauseProtection', {
+      'durationMs': pauseDuration.inMilliseconds,
+      'cooldownMs': cooldown.inMilliseconds,
+    });
     return switch (result) {
       'PAUSED' => PauseResult.paused,
       'COOLDOWN' => PauseResult.cooldown,
