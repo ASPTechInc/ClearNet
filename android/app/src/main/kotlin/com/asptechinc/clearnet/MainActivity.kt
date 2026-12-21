@@ -17,6 +17,8 @@ import android.text.TextUtils
 import android.os.PowerManager
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Bundle
+import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -38,6 +40,13 @@ class MainActivity : FlutterActivity() {
     private var pendingAction: String? = null
     private val VPN_PERMISSION_REQUEST_CODE = 1002
     private val NOTIFICATION_PERMISSION_REQUEST_CODE = 1003
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        // No screenshots or screen recording, and a blank preview in recents.
+        // Set before super.onCreate so the first frame is covered too.
+        window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
+        super.onCreate(savedInstanceState)
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
