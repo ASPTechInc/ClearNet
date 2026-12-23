@@ -5,8 +5,10 @@
 import 'dart:async';
 
 // Flutter imports:
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+// Package imports:
+import 'package:material_ui/material_ui.dart';
 
 // Project imports:
 import 'package:clearnet/data/controllers/uninstall_protection_controller.dart';

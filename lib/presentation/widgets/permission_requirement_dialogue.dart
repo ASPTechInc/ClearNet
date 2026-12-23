@@ -4,8 +4,8 @@
 // Dart imports:
 import 'dart:async';
 
-// Flutter imports:
-import 'package:flutter/material.dart';
+// Package imports:
+import 'package:material_ui/material_ui.dart';
 
 /// Asks the user to turn on a permission in Android's settings, then closes by
 /// itself once it's been granted.

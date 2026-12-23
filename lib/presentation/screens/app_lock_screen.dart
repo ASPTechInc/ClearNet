@@ -5,11 +5,11 @@
 import 'dart:async';
 
 // Flutter imports:
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 // Package imports:
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Project imports:
 import 'package:clearnet/data/services/app_lock_service.dart';

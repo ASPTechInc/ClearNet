@@ -1,11 +1,9 @@
 // SPDX-FileCopyrightText: 2026 ASPTechnologies Incorporation
 // SPDX-License-Identifier: MIT
 
-// Flutter imports:
-import 'package:flutter/material.dart';
-
 // Package imports:
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Types [pin] on the number pad and taps the tick, then waits for PIN
 /// hashing, which runs in a real isolate that the test's fake clock does not

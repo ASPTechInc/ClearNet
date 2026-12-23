@@ -1,10 +1,8 @@
 // SPDX-FileCopyrightText: 2026 ASPTechnologies Incorporation
 // SPDX-License-Identifier: MIT
 
-// Flutter imports:
-import 'package:flutter/material.dart';
-
 // Package imports:
+import 'package:material_ui/material_ui.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

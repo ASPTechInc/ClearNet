@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 ASPTechnologies Incorporation
 // SPDX-License-Identifier: MIT
 
-// Flutter imports:
-import 'package:flutter/material.dart';
+// Package imports:
+import 'package:material_ui/material_ui.dart';
 
 class AppTheme {
   // Main colour configuration

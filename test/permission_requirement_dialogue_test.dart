@@ -1,11 +1,9 @@
 // SPDX-FileCopyrightText: 2026 ASPTechnologies Incorporation
 // SPDX-License-Identifier: MIT
 
-// Flutter imports:
-import 'package:flutter/material.dart';
-
 // Package imports:
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Project imports:
 import 'package:clearnet/presentation/widgets/permission_requirement_dialogue.dart';

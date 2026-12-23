@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 ASPTechnologies Incorporation
 // SPDX-License-Identifier: MIT
 
-// Flutter imports:
-import 'package:flutter/material.dart';
+// Package imports:
+import 'package:material_ui/material_ui.dart';
 
 /// Shows a simple Markdown document, such as PRIVACY_POLICY.md, in the app's
 /// style. Supports `#` to `###` headings, `-` bullets, paragraphs, **bold**
