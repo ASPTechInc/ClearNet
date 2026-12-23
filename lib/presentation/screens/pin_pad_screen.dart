@@ -53,8 +53,9 @@ class _PinPadScreenState extends State<PinPadScreen> {
   /// When a requested app PIN reset happens, if one is waiting
   DateTime? _resetsAt;
 
-  bool get _canSubmit =>
-      !_isChecking && _entered.length >= PinService.minLength;
+  /// The tick stays enabled whatever the length, so it never hints at how
+  /// long the PIN is. Too short an entry is just rejected as incorrect.
+  bool get _canSubmit => !_isChecking;
 
   bool get _isAppPin => widget.pinKey == Constants.appPinKey;
 
@@ -212,9 +213,11 @@ class _PinPadScreenState extends State<PinPadScreen> {
   }
 
   Future<void> _submit() async {
-    if (!_canSubmit) return;
+    if (!_canSubmit || _entered.isEmpty) return;
     setState(() => _isChecking = true);
-    final isCorrect = await PinService.verifyPin(widget.pinKey, _entered);
+    final isCorrect =
+        PinService.isValidPin(_entered) &&
+        await PinService.verifyPin(widget.pinKey, _entered);
     if (!mounted) return;
     if (isCorrect) {
       // They remembered it, so a requested reset is no longer needed

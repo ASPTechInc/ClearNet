@@ -141,7 +141,7 @@ void main() {
       expect(find.text('Incorrect PIN'), findsOneWidget);
     });
 
-    testWidgets('tick is disabled until the PIN is long enough', (
+    testWidgets('tick stays enabled whatever the length, so it gives no hint', (
       WidgetTester tester,
     ) async {
       await setAppPin(tester);
@@ -152,11 +152,26 @@ void main() {
       FilledButton enter() =>
           tester.widget<FilledButton>(find.byKey(const Key('pin_key_enter')));
 
+      expect(enter().onPressed, isNotNull);
       await typePin(tester, '1234567');
-      expect(enter().onPressed, isNull);
-
+      expect(enter().onPressed, isNotNull);
       await typePin(tester, '8');
       expect(enter().onPressed, isNotNull);
+    });
+
+    testWidgets('a too-short PIN is rejected as incorrect', (
+      WidgetTester tester,
+    ) async {
+      await setAppPin(tester);
+
+      await tester.pumpWidget(createWidgetUnderTest());
+      await tester.pumpAndSettle();
+
+      await typePin(tester, '123');
+      await submit(tester);
+
+      expect(find.text('Home Screen'), findsNothing);
+      expect(find.text('Incorrect PIN'), findsOneWidget);
     });
 
     testWidgets('C clears and backspace removes one digit', (
