@@ -74,12 +74,22 @@ jobs:
         with:
           distribution: "temurin"
           java-version: "17"
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.7"
+          channel: "stable"
+          cache: true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Generate the Gradle wrapper and local.properties
+        run: flutter build apk --config-only --debug
       - name: Run browser package sanity test
         run: cd android && ./gradlew :app:testDebugUnitTest --tests com.asptechinc.clearnet.BrowserPackagesSanityTest
 
   instrumentation-test:
     name: Android instrumentation tests
-    runs-on: macos-13 # macOS runners support hardware acceleration for emulators out of the box
+    runs-on: ubuntu-latest
     if: github.actor != 'dependabot[bot]' # Skip the entire workflow for Dependabot pull requests
 
     steps:
@@ -97,6 +107,19 @@ jobs:
           distribution: "temurin"
           java-version: "17"
 
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Generate the Gradle wrapper and local.properties
+        run: flutter build apk --config-only --debug
+
+      # Lets the emulator use hardware acceleration, which it needs to run at a
+      # usable speed
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
       - name: Run instrumentation tests
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
@@ -104,7 +127,8 @@ jobs:
           target: default
           arch: x86_64
           profile: Nexus 6
-          script: cd android && ./gradlew connectedDebugAndroidTest
+          script: cd android && ./gradlew :app:connectedDebugAndroidTest
+
   build:
     name: Build
     runs-on: ubuntu-latest
