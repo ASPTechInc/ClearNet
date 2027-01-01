@@ -106,6 +106,22 @@ It blocks harmful websites and chosen apps and needs a PIN before it can be swit
 | :---------------------------------------------------------------------------------------: |
 | <img src="assets/screenshots/light-theme/reset-content-dialogue-light.png" width="300" /> |
 
+### Retake the screenshots
+
+After changing the interface, run this to replace the screenshots:
+
+```bash
+./scripts/take_screenshots.sh
+```
+
+It installs a version of the application with example data on an Android emulator and removes it afterwards.
+It needs the Android SDK, Python 3 and Pillow (`python3 -m pip install Pillow`). If a screen is added or
+renamed, update the list in [`tool/screenshots_app.dart`](tool/screenshots_app.dart). Pictures for
+the store listing can be chosen in [`scripts/screenshots.conf`](scripts/screenshots.conf).
+
+ClearNet does not allow screenshots on a phone. The script tells the emulator to take them all the same, so
+nothing in the application has to change.
+
 ---
 
 ## How it works
