@@ -5,6 +5,9 @@
 #
 name: FOSS Compliance Dependency Audit
 
+permissions:
+  contents: read
+
 on:
   push:
     branches: [main, master]
