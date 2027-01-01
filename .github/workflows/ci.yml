@@ -72,7 +72,7 @@ jobs:
           distribution: "temurin"
           java-version: "17"
       - name: Run browser package sanity test
-        run: cd android && ./gradlew testDebugUnitTest --tests com.asptechinc.clearnet.BrowserPackagesSanityTest
+        run: cd android && ./gradlew :app:testDebugUnitTest --tests com.asptechinc.clearnet.BrowserPackagesSanityTest
 
   instrumentation-test:
     name: Android instrumentation tests
