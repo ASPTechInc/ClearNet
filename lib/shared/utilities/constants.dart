@@ -53,7 +53,8 @@ class Constants {
   static const String buyMeACoffeeUrl = 'https://buymeacoffee.com/asptechinc';
 
   /// Set with `--dart-define=FDROID_BUILD=true`. F-Droid delivers updates
-  /// itself, so the in-app GitHub update checker is hidden in those builds.
+  /// itself, so the in-application GitHub update checker is hidden in those
+  /// builds.
   static const bool isFdroidBuild = bool.fromEnvironment('FDROID_BUILD');
 
   static const List<DnsPreset> dnsPresets = [

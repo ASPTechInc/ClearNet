@@ -1,1 +1,1 @@
-FOSS content-control app that blocks harmful sites and apps.
+FOSS content-control application that blocks harmful sites and applications.

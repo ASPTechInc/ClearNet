@@ -1,6 +1,6 @@
 # Launch Screen Assets
 
-You can customise the launch screen with your own desired assets by replacing the image files in 
+You can customise the launch screen with your desired assets by replacing the image files in 
 this directory.
 
 You can also do it by opening your Flutter project's Xcode project with 

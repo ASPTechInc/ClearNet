@@ -11,9 +11,9 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 /**
- * Keeps the blocked website and app counts in a JSON file. The VPN and the
+ * Keeps the blocked website and application counts in a JSON file. The VPN and the
  * accessibility service update them from native threads, so they cannot use the
- * Flutter preferences. The Flutter app reads them through the 'getStats' method
+ * Flutter preferences. The Flutter application reads them through the 'getStats' method
  * channel call, which also resets the daily, weekly and monthly counts when
  * those periods have passed.
  */

@@ -135,10 +135,10 @@ class _PinGuardedTabState extends State<PinGuardedTab> {
         final isLocked = snapshot.data ?? false;
 
         if (isLocked && !AppSession.isSettingsUnlocked) {
-          // Settings use the app PIN; there's no separate Settings PIN
+          // Settings use the application PIN; there's no separate Settings PIN
           return PinPadScreen(
             pinKey: Constants.appPinKey,
-            title: 'Verify App PIN',
+            title: 'Verify Application PIN',
             onSuccess: () {
               setState(() {
                 AppSession.isSettingsUnlocked = true;

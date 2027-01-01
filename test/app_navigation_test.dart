@@ -19,8 +19,8 @@ import 'package:clearnet/data/services/pin_service.dart';
 import 'package:clearnet/main.dart';
 import 'package:clearnet/shared/utilities/constants.dart';
 
-/// Tests the screens Android opens inside the running app: the blocked page
-/// and the uninstall PIN screen.
+/// Tests the screens Android opens inside the running application: the blocked
+/// page and the uninstall PIN screen.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final calls = <MethodCall>[];
@@ -73,7 +73,7 @@ void main() {
     );
   });
 
-  /// Sends a method call from the Android side to the app.
+  /// Sends a method call from the Android side to the application.
   Future<void> sendFromAndroid(WidgetTester tester, String method) async {
     await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
       Constants.methodChannelName,
@@ -134,9 +134,8 @@ void main() {
     expect(find.text('Enter Uninstall PIN'), findsOneWidget);
   });
 
-  testWidgets('with no uninstall PIN, that request just closes the app', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('with no uninstall PIN, that request just closes the '
+      'application', (WidgetTester tester) async {
     await startApp(tester);
 
     await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
@@ -146,7 +145,8 @@ void main() {
       ),
       (_) {},
     );
-    // The screen shows a spinner until the app closes, so do not wait to settle
+    // The screen shows a spinner until the application closes, so do not wait
+    // to settle
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 

@@ -31,8 +31,8 @@ class AppTourManager {
   /// A notifier triggered when permissions check completes or updates.
   static final ValueNotifier<int> permissionsCheckNotifier = ValueNotifier(0);
 
-  /// Triggers a notification so listening screens re-evaluate if the app tour
-  /// can start.
+  /// Triggers a notification so listening screens re-evaluate if the
+  /// application tour can start.
   static void notifyPermissionsUpdated() {
     permissionsCheckNotifier.value++;
     debugPrint('AppTourManager: permissions updated');
@@ -91,7 +91,7 @@ class AppTourManager {
   }
 
   /// Initialises and registers the global configuration for [ShowcaseView].
-  /// Call this during app startup or before displaying the main UI
+  /// Call this during application startup or before displaying the main UI
   /// (e.g. in [main.dart] on [BottomNavBar]).
   static void initialiseAppTour({
     List<GlobalKey>? hideFloatingActionForKeys,
@@ -327,7 +327,7 @@ class AppTourManager {
       return false;
     }
 
-    // All conditions satisfied: trigger app tour
+    // All conditions satisfied: trigger application tour
     _startShowcase(keys, onFinish);
     await prefs.setBool(keyToUse, true);
     return true;

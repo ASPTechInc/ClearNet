@@ -13,7 +13,7 @@ import 'package:clearnet/data/services/pin_service.dart';
 import 'package:clearnet/shared/utilities/constants.dart';
 
 /// Decides how long ClearNet waits before closing itself after the user
-/// leaves it, so the app PIN is asked for again.
+/// leaves it, so the application PIN is asked for again.
 class AppLockService {
   /// Delay options shown in Settings, in seconds.
   static const Map<int, String> timeoutOptions = {
@@ -27,7 +27,7 @@ class AppLockService {
   /// system settings or the file picker, so those steps can be finished.
   static const Duration externalActivityGrace = Duration(minutes: 5);
 
-  /// How soon after [expectExternalActivity] the app has to leave the
+  /// How soon after [expectExternalActivity] the application has to leave the
   /// foreground for it to count.
   static const Duration _expectWindow = Duration(seconds: 3);
 
@@ -66,7 +66,7 @@ class AppLockService {
       SharedPreferencesAsync().setInt(Constants.appLockTimeoutKey, seconds);
 
   /// How long to wait before closing after the user leaves ClearNet or null
-  /// if app lock is off.
+  /// if application lock is off.
   static Future<Duration?> delayAfterLeaving() async {
     // Read this first, before the awaits below can let the window pass
     final openedByApp = _takeExpectation();

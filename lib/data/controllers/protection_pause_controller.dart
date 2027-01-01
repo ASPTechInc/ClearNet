@@ -8,14 +8,14 @@ import 'package:flutter/services.dart';
 // Project imports:
 import 'package:clearnet/shared/utilities/constants.dart';
 
-/// Whether blocking is paused, and when the next pause may start.
+/// Whether blocking is paused and when the next pause may start.
 class PauseStatus {
   const PauseStatus({this.pausedUntil, this.nextAllowedAt});
 
-  /// When the current pause ends, or null if not paused.
+  /// When the current pause ends or null if not paused.
   final DateTime? pausedUntil;
 
-  /// When the next pause may start, or null if one may start now.
+  /// When the next pause may start or null if one may start now.
   final DateTime? nextAllowedAt;
 
   bool get isPaused => pausedUntil != null;
@@ -28,8 +28,8 @@ enum PauseResult { paused, cooldown, blockingOff }
 /// [ProtectionPauseController.pauseDuration], at most once every
 /// [ProtectionPauseController.cooldown]. Both are sent with each pause, so
 /// Constants is the only place to change them. Android keeps the times, so
-/// blocking comes back on its own even if the app is closed. It also keeps
-/// the pause to 1-60 minutes and the cooldown to at least a day.
+/// blocking comes back by itself even if the application is closed. It also
+/// keeps the pause to 1-60 minutes and the cooldown to at least a day.
 class ProtectionPauseController {
   static const platform = MethodChannel(Constants.methodChannelName);
 

@@ -116,7 +116,8 @@ class _ClearNetAppState extends State<ClearNetApp> with WidgetsBindingObserver {
 
   void _navigateToBlocked() {
     // Keep the main screen underneath, so leaving the blocked page returns to
-    // the app. Earlier blocked pages are removed so they do not stack up.
+    // the application. Earlier blocked pages are removed so they do not stack
+    // up.
     navigatorKey.currentState?.pushNamedAndRemoveUntil(
       AppRoutes.blocked,
       (route) => route.isFirst,
@@ -167,12 +168,12 @@ class _ClearNetAppState extends State<ClearNetApp> with WidgetsBindingObserver {
             '${Constants.appName} requires the Safe browsing service to be '
             'enabled to ensure your safety while browsing.\n\n'
             'Please enable it in the Accessibility settings to continue '
-            'using the app.',
+            'using the application.',
         initialButtonText: 'Enable service',
         clickedButtonText: 'Confirm enabling',
         // 1200 means 1.2 seconds
         primaryActionTextChangeDelay: const Duration(milliseconds: 1200),
-        exitButtonText: 'Exit app',
+        exitButtonText: 'Exit application',
         onActionPressed: () async {
           await VpnController.openAccessibilitySettings();
         },
@@ -182,7 +183,8 @@ class _ClearNetAppState extends State<ClearNetApp> with WidgetsBindingObserver {
         onExitPressed: () => SystemNavigator.pop(),
         notEnabledMessage:
             'Safe browsing service is not enabled yet. Please locate '
-            '"${Constants.appName}" under "Installed apps" in Accessibility '
+            '"${Constants.appName}" under "Installed applications" in '
+            'Accessibility '
             'settings and turn it on.',
       ),
     );
@@ -206,7 +208,7 @@ class _ClearNetAppState extends State<ClearNetApp> with WidgetsBindingObserver {
             'blocking to work reliably.',
         initialButtonText: 'Disable optimisation',
         clickedButtonText: 'Confirm disabling',
-        exitButtonText: 'Exit app',
+        exitButtonText: 'Exit application',
         onActionPressed: () async {
           await VpnController.requestIgnoreBatteryOptimisations();
         },
@@ -238,10 +240,10 @@ class _ClearNetAppState extends State<ClearNetApp> with WidgetsBindingObserver {
         description:
             'Your uninstall PIN is set, but ${Constants.appName} can still '
             'be uninstalled without it until it is allowed as a device '
-            'admin app.',
+            'admin application.',
         initialButtonText: 'Turn on',
         clickedButtonText: 'Confirm turning on',
-        exitButtonText: 'Exit app',
+        exitButtonText: 'Exit application',
         onActionPressed: UninstallProtectionController.requestDeviceAdmin,
         onCheckPermission: UninstallProtectionController.isDeviceAdminActive,
         onExitPressed: () => SystemNavigator.pop(),

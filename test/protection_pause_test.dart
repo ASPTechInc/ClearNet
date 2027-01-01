@@ -152,7 +152,7 @@ void main() {
       expect(calls, isNot(contains('pauseProtection')));
     });
 
-    testWidgets('confirming pauses, and tapping again resumes', (tester) async {
+    testWidgets('confirming pauses and tapping again resumes', (tester) async {
       await showSettings(tester);
       await tester.tap(tile());
       await tester.pumpAndSettle();

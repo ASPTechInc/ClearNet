@@ -35,7 +35,7 @@ if [ ! -f ".dart_tool/package_config.json" ]; then
     exit 1
 fi
 
-# Resolve the on-disk directory of every third-party Dart package. This app and
+# Resolve the on-disk directory of every third-party Dart package. This application and
 # the Flutter SDK's own packages are skipped: F-Droid builds the SDK from source.
 PACKAGE_DIRS=$(python3 - <<'EOF'
 import json, os, pathlib, urllib.parse

@@ -111,8 +111,8 @@ class _BlockedContentScreenState extends State<BlockedContentScreen>
     }
   }
 
-  /// Reloads the saved lists and blocked apps without re-fetching the
-  /// installed apps, so the app search stays as it is.
+  /// Reloads the saved lists and blocked applications without re-fetching the
+  /// installed applications, so the application search stays as it is.
   Future<void> _reloadSavedContent() async {
     final domains = await BlocklistManager.loadUserDomains();
     final keywords = await BlocklistManager.loadUserKeywords();
@@ -170,7 +170,7 @@ class _BlockedContentScreenState extends State<BlockedContentScreen>
     _tourTimer = Timer(const Duration(milliseconds: 500), () async {
       if (!mounted) return;
 
-      // The app tour on the 'Content' screen starts and uses
+      // The application tour on the 'Content' screen starts and uses
       // only the 'Domain' tab
       await AppTourManager.startAppTourIfReady(
         context: context,
@@ -226,7 +226,7 @@ class _BlockedContentScreenState extends State<BlockedContentScreen>
       setState(() => _areAppsLoading = false);
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Error loading apps: $e')));
+      ).showSnackBar(SnackBar(content: Text('Error loading applications: $e')));
     }
   }
 
@@ -373,7 +373,7 @@ class _BlockedContentScreenState extends State<BlockedContentScreen>
   }
 
   Future<void> _toggleApp(String packageName, bool isBlocked) async {
-    if (!isBlocked && await _isLockedFor('unblock apps')) return;
+    if (!isBlocked && await _isLockedFor('unblock applications')) return;
     setState(() {
       if (isBlocked) {
         _blockedPackages.add(packageName);
@@ -594,7 +594,7 @@ class _BlockedContentScreenState extends State<BlockedContentScreen>
                 Tab(text: 'Domains', icon: Icon(Icons.language)),
                 Tab(text: 'Keywords', icon: Icon(Icons.text_format)),
                 Tab(text: 'Whitelist', icon: Icon(Icons.check_circle_outline)),
-                Tab(text: 'Apps', icon: Icon(Icons.apps)),
+                Tab(text: 'Applications', icon: Icon(Icons.apps)),
               ],
             ),
           ),
@@ -766,7 +766,7 @@ class _BlockedContentScreenState extends State<BlockedContentScreen>
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.0),
           child: Text(
-            'Keywords are used to block content in apps and websites.',
+            'Keywords are used to block content in applications and websites.',
             style: TextStyle(fontSize: 12, color: Colors.grey),
           ),
         ),
@@ -866,7 +866,7 @@ class _BlockedContentScreenState extends State<BlockedContentScreen>
                 child: TextField(
                   controller: _appController,
                   decoration: InputDecoration(
-                    hintText: 'Search apps...',
+                    hintText: 'Search applications...',
                     prefixIcon: const Icon(Icons.search),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -903,7 +903,7 @@ class _BlockedContentScreenState extends State<BlockedContentScreen>
                         title: 'Block Application',
                         description:
                             'Toggle the switch to block or allow access to '
-                            'specific installed apps.',
+                            'specific installed applications.',
                         child: tile,
                       );
                     }

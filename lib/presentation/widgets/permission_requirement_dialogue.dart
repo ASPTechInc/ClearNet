@@ -71,8 +71,8 @@ class _PermissionRequirementDialogueState
     }
   }
 
-  // Android does not notify the app when the user changes these settings, so
-  // check regularly instead and stop after 3 minutes
+  // Android does not notify the application when the user changes these
+  // settings, so check regularly instead and stop after 3 minutes
   void _startPollingTimer() {
     _stopPollingTimer();
     _pollingStartTime = DateTime.now();
@@ -181,7 +181,7 @@ class _PermissionRequirementDialogueState
             if (_hasClickedAction) ...[
               const SizedBox(height: 12),
               Text(
-                'Once enabled in settings, return to this app or '
+                'Once enabled in settings, return to this application or '
                 'tap "${widget.clickedButtonText}" ',
                 style: TextStyle(
                   fontSize: 12,

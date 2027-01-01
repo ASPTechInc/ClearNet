@@ -23,9 +23,9 @@ import 'package:clearnet/shared/utilities/constants.dart';
 /// tick checks the PIN. PINs vary in length, so it is not checked
 /// automatically when enough digits are entered.
 ///
-/// For the app PIN it also offers "Forgot PIN?". With an uninstall PIN set,
-/// entering that lets a new app PIN be set straight away. Without one, the
-/// app PIN is removed after [AppPinResetService.waitPeriod].
+/// For the application PIN it also offers "Forgot PIN?". With an uninstall PIN
+/// set, entering that lets a new application PIN be set straight away. Without
+/// one, the application PIN is removed after [AppPinResetService.waitPeriod].
 class PinPadScreen extends StatefulWidget {
   const PinPadScreen({
     super.key,
@@ -52,7 +52,7 @@ class _PinPadScreenState extends State<PinPadScreen> {
   String? _error;
   bool _isChecking = false;
 
-  /// When a requested app PIN reset happens, if one is waiting
+  /// When a requested application PIN reset happens, if one is waiting
   DateTime? _resetsAt;
 
   /// The tick stays enabled whatever the length, so it never hints at how
@@ -75,7 +75,8 @@ class _PinPadScreenState extends State<PinPadScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'Your app PIN was removed. You can set a new one in Settings.',
+            'Your application PIN was removed. You can set a new one in '
+            'Settings.',
           ),
         ),
       );
@@ -100,8 +101,8 @@ class _PinPadScreenState extends State<PinPadScreen> {
     }
   }
 
-  /// The uninstall PIN can already remove the app, so it can also replace
-  /// the app PIN.
+  /// The uninstall PIN can already remove the application, so it can also
+  /// replace the application PIN.
   Future<void> _resetWithUninstallPin() async {
     final verified = await Navigator.push<bool>(
       context,
@@ -130,7 +131,7 @@ class _PinPadScreenState extends State<PinPadScreen> {
     await AppPinResetService.cancel();
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('App PIN changed successfully')),
+      const SnackBar(content: Text('Application PIN changed successfully')),
     );
     widget.onSuccess();
   }
@@ -143,7 +144,7 @@ class _PinPadScreenState extends State<PinPadScreen> {
         builder: (dialogContext) => AlertDialog(
           title: const Text('PIN reset requested'),
           content: Text(
-            'Your app PIN will be removed on ${_formatWhen(resetsAt)}.'
+            'Your application PIN will be removed on ${_formatWhen(resetsAt)}.'
             '\n\nIf you remember it before then, entering it cancels the '
             'reset.',
           ),
@@ -168,10 +169,11 @@ class _PinPadScreenState extends State<PinPadScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Reset app PIN?'),
+        title: const Text('Reset application PIN?'),
         content: const Text(
-          'Without an uninstall PIN, a forgotten app PIN can only be removed '
-          'after a 24-hour wait. The app stays locked until then.'
+          'Without an uninstall PIN, a forgotten application PIN can only '
+          'be removed '
+          'after a 24-hour wait. The application stays locked until then.'
           '\n\nIf you remember your PIN before then, entering it cancels the '
           'reset.',
         ),

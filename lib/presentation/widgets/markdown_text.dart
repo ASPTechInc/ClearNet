@@ -4,9 +4,10 @@
 // Package imports:
 import 'package:material_ui/material_ui.dart';
 
-/// Shows a simple Markdown document, such as PRIVACY_POLICY.md, in the app's
-/// style. Supports `#` to `###` headings, `-` bullets, paragraphs, **bold**
-/// and `code`. Lines next to each other are joined into one paragraph.
+/// Shows a simple Markdown document, such as PRIVACY_POLICY.md, in the
+/// application's style. Supports `#` to `###` headings, `-` bullets,
+/// paragraphs, **bold** and `code`. Lines next to each other are joined into
+/// one paragraph.
 class MarkdownText extends StatelessWidget {
   const MarkdownText(this.markdown, {super.key, this.skipTitle = false});
 

@@ -10,10 +10,10 @@ import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.concurrent.thread
 
 /**
- * The adult domain list bundled with the app, from The Block List Project
+ * The adult domain list bundled with the application, from The Block List Project
  * (regenerate it with scripts/update_adult_blocklist.sh). The VPN and the
  * accessibility service share one copy, loaded on a background thread the
- * first time either starts. Until then, or if loading fails, it is empty and
+ * first time either starts. Until then or if loading fails, it is empty and
  * the user's own lists still apply.
  */
 internal object BundledBlocklist {

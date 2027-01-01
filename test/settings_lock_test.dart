@@ -18,7 +18,7 @@ import 'pin_pad_helpers.dart';
 
 // Relative imports:
 
-/// Tests that the Settings tab lock is unlocked with the app PIN.
+/// Tests that the Settings tab lock is unlocked with the application PIN.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -55,12 +55,14 @@ void main() {
     expect(find.text('Settings content'), findsOneWidget);
   });
 
-  testWidgets('the app PIN unlocks Settings', (WidgetTester tester) async {
+  testWidgets('the application PIN unlocks Settings', (
+    WidgetTester tester,
+  ) async {
     await lockSettingsWithAppPin(tester);
     await tester.pumpWidget(guardedSettings());
     await tester.pumpAndSettle();
 
-    expect(find.text('Verify App PIN'), findsOneWidget);
+    expect(find.text('Verify Application PIN'), findsOneWidget);
     expect(find.text('Settings content'), findsNothing);
 
     await enterPin(tester, '123456789');

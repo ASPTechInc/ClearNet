@@ -130,7 +130,8 @@ class _SettingsScreenState extends State<SettingsScreen>
         tourKey: AppTourManager.settingsTourKey,
         tabIndex: 2,
         // The list builds lazily, so the first targets only exist once the
-        // list is back at the top (e.g. after tapping 'Replay app tour').
+        // list is back at the top (e.g. after tapping 'Replay application
+        // tour').
         beforeStart: () {
           if (_scrollController.hasClients) _scrollController.jumpTo(0);
         },
@@ -227,7 +228,7 @@ class _SettingsScreenState extends State<SettingsScreen>
           builder: (context) => AlertDialog(
             title: const Text('Pause protection?'),
             content: const Text(
-              'Websites and apps will not be blocked for the next '
+              'Websites and applications will not be blocked for the next '
               '${Constants.protectionPauseDurationMinutes} minutes. '
               'Blocking will automatically turn back on.\n\n'
               'You can only do this once every '
@@ -380,9 +381,10 @@ class _SettingsScreenState extends State<SettingsScreen>
   }
 
   Future<void> _toggleLockSettings(bool value) async {
-    // Settings are unlocked with the app PIN, so app lock has to be on first
+    // Settings are unlocked with the application PIN, so application lock has
+    // to be on first
     if (value && !_appLockEnabled) {
-      _showSnackBar('Turn on "Set app PIN" first');
+      _showSnackBar('Turn on "Set application PIN" first');
       return;
     }
 
@@ -393,7 +395,8 @@ class _SettingsScreenState extends State<SettingsScreen>
   }
 
   Future<void> _toggleAppLock(bool value) async {
-    // The Settings lock relies on the app PIN, so it has to be turned off first
+    // The Settings lock relies on the application PIN, so it has to be turned
+    // off first
     if (!value && _lockSettingsEnabled) {
       _showSnackBar('Turn off "Lock settings with PIN" first');
       return;
@@ -407,7 +410,7 @@ class _SettingsScreenState extends State<SettingsScreen>
           barrierDismissible: false,
           builder: (_) => const SetPinDialogue(
             pinKey: Constants.appPinKey,
-            title: 'Set App PIN',
+            title: 'Set Application PIN',
             distinctFromPinKey: Constants.uninstallPinKey,
             distinctFromPinName: 'uninstall PIN',
           ),
@@ -416,7 +419,7 @@ class _SettingsScreenState extends State<SettingsScreen>
           await storage.write(key: Constants.appLockEnabledKey, value: 'true');
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('App PIN set successfully')),
+              const SnackBar(content: Text('Application PIN set successfully')),
             );
           }
         }
@@ -442,7 +445,7 @@ class _SettingsScreenState extends State<SettingsScreen>
       barrierDismissible: false,
       builder: (_) => const SetPinDialogue(
         pinKey: Constants.appPinKey,
-        title: 'Change App PIN',
+        title: 'Change Application PIN',
         requireCurrentPin: true,
         distinctFromPinKey: Constants.uninstallPinKey,
         distinctFromPinName: 'uninstall PIN',
@@ -450,7 +453,7 @@ class _SettingsScreenState extends State<SettingsScreen>
     );
     if (saved == true && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('App PIN changed successfully')),
+        const SnackBar(content: Text('Application PIN changed successfully')),
       );
     }
     _loadSettings();
@@ -491,7 +494,7 @@ class _SettingsScreenState extends State<SettingsScreen>
         pinKey: Constants.uninstallPinKey,
         title: 'Set Uninstall PIN',
         distinctFromPinKey: Constants.appPinKey,
-        distinctFromPinName: 'app PIN',
+        distinctFromPinName: 'application PIN',
       ),
     );
     if (saved == true) {
@@ -515,7 +518,7 @@ class _SettingsScreenState extends State<SettingsScreen>
         MaterialPageRoute(
           builder: (context) => PinPadScreen(
             pinKey: Constants.appPinKey,
-            title: 'Verify App PIN',
+            title: 'Verify Application PIN',
             showBackButton: true,
             onSuccess: () {
               AppSession.isSettingsUnlocked = true;
@@ -538,7 +541,8 @@ class _SettingsScreenState extends State<SettingsScreen>
         title: const Text('Clear content'),
         content: const Text(
           'This will remove all items from blocked websites, keywords, '
-          'whitelist and unselect all blocked apps. The built-in blocklist '
+          'whitelist and unselect all blocked applications. The built-in '
+          'blocklist '
           'of adult domains still applies.'
           '\n\nDo you want to proceed?',
         ),
@@ -642,7 +646,7 @@ class _SettingsScreenState extends State<SettingsScreen>
     await showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Choose app disguise'),
+        title: const Text('Choose application disguise'),
         content: RadioGroup(
           groupValue: _currentDisguise,
           onChanged: (value) async {
@@ -681,7 +685,7 @@ class _SettingsScreenState extends State<SettingsScreen>
         content: const Text(
           'Battery optimisation has to be disabled and the Safe '
           'browsing service has to be enabled in order for the '
-          'blocking of websites and apps too work reliably while '
+          'blocking of websites and applications too work reliably while '
           'using ${Constants.appName}.',
         ),
         actions: [
@@ -1040,9 +1044,9 @@ class _SettingsScreenState extends State<SettingsScreen>
           });
         } else {
           if (mounted) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('App is up to date')));
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Application is up to date')),
+            );
           }
         }
       }
@@ -1100,16 +1104,16 @@ class _SettingsScreenState extends State<SettingsScreen>
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
           ),
-          // App lock
+          // Application lock
           AppTourManager.appTourItem(
             key: _appLockKey,
             enableAutoScroll: true,
-            title: 'App lock',
+            title: 'Application lock',
             description:
                 'Require a secure PIN to open ${Constants.appName} or '
                 'protect Settings section from unauthorised changes.',
             child: SwitchListTile(
-              title: const Text('Set app PIN'),
+              title: const Text('Set application PIN'),
               value: _appLockEnabled,
               onChanged: _toggleAppLock,
             ),
@@ -1119,7 +1123,8 @@ class _SettingsScreenState extends State<SettingsScreen>
               leading: const Icon(Icons.timer_outlined),
               title: const Text('Lock after leaving'),
               subtitle: const Text(
-                'Closes ${Constants.appName} after you leave it, so the app '
+                'Closes ${Constants.appName} after you leave it, so the '
+                'application '
                 'PIN is needed again',
               ),
               trailing: DropdownButton<int>(
@@ -1136,7 +1141,7 @@ class _SettingsScreenState extends State<SettingsScreen>
             ),
           if (_isAppPinSet)
             ListTile(
-              title: const Text('Change app PIN'),
+              title: const Text('Change application PIN'),
               leading: const Icon(Icons.password),
               onTap: _changeAppPin,
             ),
@@ -1144,7 +1149,8 @@ class _SettingsScreenState extends State<SettingsScreen>
           SwitchListTile(
             title: const Text('Lock settings with PIN'),
             subtitle: const Text(
-              'Requires app PIN to access this (Settings) screen and the '
+              'Requires application PIN to access this (Settings) screen '
+              'and the '
               'Content screen',
             ),
             value: _lockSettingsEnabled,
@@ -1156,7 +1162,8 @@ class _SettingsScreenState extends State<SettingsScreen>
             enableAutoScroll: true,
             title: 'Uninstall protection',
             description:
-                'Set a permanent PIN to prevent unauthorised app removal.',
+                'Set a permanent PIN to prevent unauthorised application '
+                'removal.',
             child: !_isUninstallPinSet
                 ? ListTile(
                     title: const Text('Uninstall PIN'),
@@ -1177,7 +1184,8 @@ class _SettingsScreenState extends State<SettingsScreen>
                 : const ListTile(
                     title: Text('Uninstall PIN'),
                     subtitle: Text(
-                      'Not active: device admin is off, so the app can be '
+                      'Not active: device admin is off, so the application '
+                      'can be '
                       'uninstalled. Tap to turn it on.',
                     ),
                     trailing: Icon(Icons.warning_amber, color: Colors.orange),
@@ -1312,10 +1320,12 @@ class _SettingsScreenState extends State<SettingsScreen>
           // Guide
           ListTile(
             title: const Text('Help & tips'),
-            subtitle: const Text('Learn how to use the app effectively'),
+            subtitle: const Text(
+              'Learn how to use the application effectively',
+            ),
             onTap: () => _navigateToContentSection(AppRoutes.guide),
           ),
-          // Replay app tour
+          // Replay application tour
           AppTourManager.appTourItem(
             key: _replayTourKey,
             enableAutoScroll: true,
@@ -1323,7 +1333,7 @@ class _SettingsScreenState extends State<SettingsScreen>
             title: 'Replay feature tour',
             description: 'Watch the key features of the application again.',
             child: ListTile(
-              title: const Text('Replay app tour'),
+              title: const Text('Replay application tour'),
               subtitle: const Text(
                 'Walkthrough key features '
                 'of ${Constants.appName}',
@@ -1345,7 +1355,9 @@ class _SettingsScreenState extends State<SettingsScreen>
           // Reset content
           ListTile(
             title: const Text('Reset content'),
-            subtitle: const Text('Revert to the default state of the app'),
+            subtitle: const Text(
+              'Revert to the default state of the application',
+            ),
             onTap: () => _showResetContentDialogue(),
           ),
           const Divider(),
@@ -1389,14 +1401,14 @@ class _SettingsScreenState extends State<SettingsScreen>
                   applicationVersion: _appVersion,
                 ),
               ),
-              // App version information
+              // Application version information
               ListTile(
                 leading: const Icon(Icons.info_outline),
-                title: const Text('App version'),
+                title: const Text('Application version'),
                 subtitle: Text(_appVersion),
               ),
               if (!Constants.isFdroidBuild) ...[
-                // App updater
+                // Application updater
                 ListTile(
                   leading: const Icon(Icons.system_update_outlined),
                   title: const Text('Updater'),
@@ -1439,11 +1451,11 @@ class _SettingsScreenState extends State<SettingsScreen>
                 leading: const Icon(Icons.coffee_outlined),
                 title: const Text('Donate'),
                 subtitle: const Text(
-                  'Support lead app developer by buying a coffee',
+                  'Support lead application developer by buying a coffee',
                 ),
                 onTap: _showDonateDialog,
               ),
-              // App updater
+              // Application updater
             ],
           ),
           const SizedBox(height: 32),

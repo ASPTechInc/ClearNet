@@ -21,7 +21,7 @@ import 'package:clearnet/shared/utilities/constants.dart';
 /// What the user adds is kept under the `user_*` keys. buildFinalBlocklist()
 /// merges those with the built-in blocklist asset into the final keys, which
 /// the VPN and accessibility service read. A copy is also written to
-/// blocklist.json in the app's documents folder.
+/// blocklist.json in the application's documents folder.
 class BlocklistManager {
   // Internal keys for user-added items to keep them separate from assets
   static const _userDomainsKey = 'user_blocked_domains';

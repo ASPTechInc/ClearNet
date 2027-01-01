@@ -51,7 +51,7 @@ void main() {
     expect(calls.single.arguments, {'enabled': true});
   });
 
-  test('the app PIN alone does not turn protection on', () async {
+  test('the application PIN alone does not turn protection on', () async {
     await PinService.savePin(Constants.appPinKey, '222222222');
 
     await UninstallProtectionController.sync();

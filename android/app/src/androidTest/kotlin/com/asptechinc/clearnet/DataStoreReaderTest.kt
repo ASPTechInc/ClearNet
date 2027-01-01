@@ -29,7 +29,7 @@ class DataStoreReaderTest {
     companion object {
         private const val LIST_PREFIX = "VGhpcyBpcyB0aGUgcHJlZml4IGZvciBhIGxpc3Qu!"
 
-        // A settings file saved by the app on an emulator: the default lists
+        // A settings file saved by the application on an emulator: the default lists
         // with blocking on. The user_* lists come before the merged ones.
         private const val REAL_FILE_BASE64 =
             "CocBChR1c2VyX2Jsb2NrZWRfZG9tYWlucxJvKm1WR2hwY3lCcGN5QjBhR1VnY0hKbFptbDRJR1p2Y2lC" +

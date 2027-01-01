@@ -138,10 +138,12 @@ void main() {
   group('Lock after leaving', () {
     final tile = find.text('Lock after leaving');
 
-    testWidgets('is hidden while app lock is off', (WidgetTester tester) async {
+    testWidgets('is hidden while application lock is off', (
+      WidgetTester tester,
+    ) async {
       await showSettingsAt(
         tester,
-        find.widgetWithText(SwitchListTile, 'Set app PIN'),
+        find.widgetWithText(SwitchListTile, 'Set application PIN'),
       );
 
       expect(tile, findsNothing);

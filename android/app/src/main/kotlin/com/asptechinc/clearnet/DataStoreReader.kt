@@ -10,7 +10,7 @@ import java.io.File
 import org.json.JSONArray
 
 /**
- * Reads the settings the Flutter app saves with SharedPreferencesAsync, so the
+ * Reads the settings the Flutter application saves with SharedPreferencesAsync, so the
  * VPN and accessibility service can use them. Native code cannot call the Flutter
  * plugin, so this reads the DataStore file directly. Values are looked up by
  * their exact Dart key names (such as 'blocked_sites' and 'is_blocking_enabled'),

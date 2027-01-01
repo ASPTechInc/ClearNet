@@ -1,13 +1,13 @@
 # Contributing to ClearNet
 
 Thanks for your interest in contributing to **ClearNet**!
-ClearNet is a free and open-source (FOSS) content-control app and contributions of all sizes are welcome.
+ClearNet is a free and open-source (FOSS) content-control application and contributions of all sizes are welcome.
 
 ---
 
 ## How to Contribute
 
-1. **Fork the repository** to your own GitHub account.
+1. **Fork the repository** to your GitHub account.
 2. **Clone your fork** to your local machine.
 3. **Create a new branch** for your work:
    ```bash

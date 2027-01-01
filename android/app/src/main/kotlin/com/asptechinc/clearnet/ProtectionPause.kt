@@ -8,10 +8,10 @@ import android.content.Context
 /**
  * Lets the user turn blocking off for a short time, at most once per
  * cooldown. Both lengths come from the Flutter side (Constants.dart) with
- * each pause, and are kept within [MIN_PAUSE_MS]..[MAX_PAUSE_MS] and at least
+ * each pause and are kept within [MIN_PAUSE_MS]..[MAX_PAUSE_MS] and at least
  * [MIN_COOLDOWN_MS]. The VPN and the accessibility service check [isPaused]
  * as they run, so blocking comes back by itself when the time is up, even if
- * the app was closed in the meantime.
+ * the application was closed in the meantime.
  *
  * The start, end and next allowed time of a pause are saved when it starts,
  * so a pause keeps its lengths even if an update changes them. Times are

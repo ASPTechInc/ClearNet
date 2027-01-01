@@ -67,16 +67,16 @@ void main() {
         );
   });
 
-  testWidgets('App smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('Application smoke test', (WidgetTester tester) async {
+    // Build our application and trigger a frame.
     await tester.pumpWidget(const ClearNetApp());
 
     // Allow initialisations to complete
     await tester.pump();
     await tester.pumpAndSettle();
 
-    // Verify that the app starts. It should land on ProtectionScreen which has
-    // the app name in the AppBar.
+    // Verify that the application starts. It should land on ProtectionScreen
+    // which has the application name in the AppBar.
     expect(find.text(Constants.appName), findsOneWidget);
 
     // Clear pending timers to avoid test failure
@@ -143,7 +143,7 @@ void main() {
     },
   );
 
-  testWidgets('replay app tour restarts tour from settings', (
+  testWidgets('replay application tour restarts tour from settings', (
     WidgetTester tester,
   ) async {
     final prefs = SharedPreferencesAsync();
@@ -158,7 +158,10 @@ void main() {
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
 
-    final replayTourFinder = find.widgetWithText(ListTile, 'Replay app tour');
+    final replayTourFinder = find.widgetWithText(
+      ListTile,
+      'Replay application tour',
+    );
     await tester.scrollUntilVisible(
       replayTourFinder,
       200,

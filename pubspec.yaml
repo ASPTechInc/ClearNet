@@ -1,5 +1,5 @@
 name: clearnet
-description: "A free and open-source content-control app that blocks harmful websites and apps and protects itself from removal."
+description: "A free and open-source content-control application that blocks harmful websites and applications and protects itself from removal."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev

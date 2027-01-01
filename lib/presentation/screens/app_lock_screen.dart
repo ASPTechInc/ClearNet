@@ -17,11 +17,11 @@ import 'package:clearnet/presentation/screens/pin_pad_screen.dart';
 import 'package:clearnet/shared/utilities/constants.dart';
 import 'package:clearnet/shared/utilities/helpers.dart';
 
-/// Shows [child] (the main app) straight away if no app PIN is enabled.
-/// Otherwise asks for the app PIN first.
+/// Shows [child] (the main application) straight away if no application PIN is
+/// enabled. Otherwise asks for the application PIN first.
 ///
-/// While app lock is on, ClearNet closes itself once the user has been away
-/// for the delay chosen in Settings, so the PIN is asked for again.
+/// While application lock is on, ClearNet closes itself once the user has been
+/// away for the delay chosen in Settings, so the PIN is asked for again.
 class AppLockScreen extends StatefulWidget {
   const AppLockScreen({super.key, required this.child});
 
@@ -42,8 +42,8 @@ class _AppLockScreenState extends State<AppLockScreen>
   Timer? _closeTimer;
   DateTime? _leftAt;
   Duration? _lockDelay;
-  // Increases each time the app comes back, so a slow check started when the
-  // user left can tell the user has already returned
+  // Increases each time the application comes back, so a slow check started
+  // when the user left can tell the user has already returned
   int _visit = 0;
 
   @override
@@ -93,8 +93,8 @@ class _AppLockScreenState extends State<AppLockScreen>
     _leftAt = null;
     _lockDelay = null;
 
-    // Android can pause timers while an app is in the background. If the
-    // delay passed without the app closing, lock it now instead.
+    // Android can pause timers while an application is in the background. If
+    // the delay passed without the application closing, lock it now instead.
     if (leftAt != null &&
         delay != null &&
         DateTime.now().difference(leftAt) >= delay &&

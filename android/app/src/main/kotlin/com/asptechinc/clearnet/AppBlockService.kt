@@ -12,7 +12,7 @@ import android.util.Log
 import androidx.core.net.toUri
 
 /**
- * Accessibility service that closes blocked apps and, in supported browsers,
+ * Accessibility service that closes blocked applications and, in supported browsers,
  * checks the text on screen against the blocked domains and keywords.
  */
 class AppBlockService : AccessibilityService() {
@@ -76,13 +76,13 @@ class AppBlockService : AccessibilityService() {
             "mobi.mgeek.TunnyBrowser", "com.dolphin.browser.zero",     // Dolphin
             "com.mx.browser",                             // Maxthon
             "com.ksmobile.cb",                            // CM Browser
-            // Google app, which opens search results in its own browser
+            // Google application, which opens search results in its browser
             "com.google.android.googlequicksearchbox",
             "org.lineageos.jelly",
             "com.ghostery.android.ghostery",
         )
 
-        // Browsers whose on-screen text is always checked. Other apps that can
+        // Browsers whose on-screen text is always checked. Other applications that can
         // open web links are found by isBrowser().
         val BROWSER_PACKAGES = BROWSER_PACKAGE_LIST.toSet()
     }
@@ -91,11 +91,11 @@ class AppBlockService : AccessibilityService() {
     private var lastGuardRedirect = 0L
 
     // Whether each package seen so far is a browser, so the package manager is
-    // asked once per app rather than on every event
+    // asked once per application rather than on every event
     private val browserCache = HashMap<String, Boolean>()
 
     /**
-     * True for any app that can open ordinary web links, so every browser is
+     * True for any application that can open ordinary web links, so every browser is
      * checked (Brave, Firefox Focus, Opera Mini, Tor and so on), not just the
      * listed ones. This check works whichever VPN is running, unlike the DNS
      * filter, which stops when another VPN takes over.
@@ -125,19 +125,19 @@ class AppBlockService : AccessibilityService() {
         // Runs even while blocking is paused, so pausing cannot be used to remove ClearNet
         if (guardProtectedScreens(eventType, packageName)) return
 
-        // Settings saved by the Flutter app. Checking them on every event is
-        // how changes made in the app are picked up; the file is only read
+        // Settings saved by the Flutter application. Checking them on every event is
+        // how changes made in the application are picked up; the file is only read
         // again after it changes.
         val data = DataStoreReader.readDataCached(this)
         if (!data.isBlockingEnabled || ProtectionPause.isPaused(this)) return
 
-        // Block apps
+        // Block applications
         if (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
             if (isSystemPackage(packageName)) return
 
-            Log.d(TAG, "Foreground app changed to: $packageName")
+            Log.d(TAG, "Foreground application changed to: $packageName")
             
-            // Pick up any list changes made in the app
+            // Pick up any list changes made in the application
             this.blockedSites = data.blockedSites.mapTo(mutableSetOf(), DomainRules::normalise)
             this.blockedKeywords = data.blockedKeywords.toMutableSet()
             this.whitelistedSites = data.whitelistedSites.mapTo(mutableSetOf(), DomainRules::normalise)
@@ -146,7 +146,7 @@ class AppBlockService : AccessibilityService() {
             val blockedApps = data.blockedApps
             
             if (blockedApps.contains(packageName)) {
-                blockAccess("App: $packageName")
+                blockAccess("Application: $packageName")
                 incrementAppBlockCount()
                 return
             }
@@ -174,7 +174,7 @@ class AppBlockService : AccessibilityService() {
     private fun guardProtectedScreens(eventType: Int, packageName: String): Boolean {
         if (eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED &&
             eventType != AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED) return false
-        // These screens all belong to the system Settings app
+        // These screens all belong to the system Settings application
         if (!packageName.contains("settings")) return false
         if (!UninstallGuard.shouldProtect(this)) return false
 
@@ -205,9 +205,9 @@ class AppBlockService : AccessibilityService() {
     }
 
     /**
-     * ClearNet, the system UI and the launcher are never treated as the app
+     * ClearNet, the system UI and the launcher are never treated as the application
      * being opened. blockAccess() sends the user Home and opens ClearNet and
-     * those windows must not count as switching to another app.
+     * those windows must not count as switching to another application.
      */
     private fun isSystemPackage(packageName: String): Boolean {
         return packageName == "com.asptechinc.clearnet" || 

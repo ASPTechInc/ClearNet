@@ -17,7 +17,7 @@ internal object DnsPacket {
 
     // DNS-over-HTTPS server names. Answering these with NXDOMAIN makes browsers
     // fall back to the system DNS. use-application-dns.net tells Firefox to
-    // turn its own DoH off.
+    // turn its DoH off.
     val DOH_HOSTS = setOf(
         "dns.google", "dns.google.com", "cloudflare-dns.com", "one.one.one.one",
         "dns.quad9.net", "doh.opendns.com", "dns.adguard-dns.com", "dns.adguard.com",

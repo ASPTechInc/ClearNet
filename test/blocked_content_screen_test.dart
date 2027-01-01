@@ -182,7 +182,9 @@ void main() {
     }
 
     testWidgets('BlockedContentScreen displays all 4 tabs: '
-        'Domains, Keywords, Whitelist, Apps', (WidgetTester tester) async {
+        'Domains, Keywords, Whitelist, Applications', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(createWidgetUnderTest());
       await tester.pumpAndSettle();
 
@@ -190,7 +192,7 @@ void main() {
       expect(find.text('Domains'), findsOneWidget);
       expect(find.text('Keywords'), findsOneWidget);
       expect(find.text('Whitelist'), findsOneWidget);
-      expect(find.text('Apps'), findsOneWidget);
+      expect(find.text('Applications'), findsOneWidget);
       expect(find.byKey(const Key('domain_input')), findsOneWidget);
     });
 
@@ -444,9 +446,9 @@ void main() {
 
   group('BlockedAppsScreen Widget & Interaction Tests', () {
     final fakeApps = [
-      {'name': 'Camera App', 'packageName': 'com.android.camera'},
-      {'name': 'Social App', 'packageName': 'com.social.media'},
-      {'name': 'Game App', 'packageName': 'com.gaming.fun'},
+      {'name': 'Camera Application', 'packageName': 'com.android.camera'},
+      {'name': 'Social Application', 'packageName': 'com.social.media'},
+      {'name': 'Game Application', 'packageName': 'com.gaming.fun'},
     ];
 
     setUp(() async {
@@ -477,28 +479,28 @@ void main() {
       return const MaterialApp(home: BlockedContentScreen());
     }
 
-    testWidgets('renders list of installed apps correctly', (
+    testWidgets('renders list of installed applications correctly', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(createWidgetUnderTest());
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Apps'));
+      await tester.tap(find.text('Applications'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Search apps...'), findsOneWidget);
-      expect(find.text('Camera App'), findsOneWidget);
-      expect(find.text('Social App'), findsOneWidget);
-      expect(find.text('Game App'), findsOneWidget);
+      expect(find.text('Search applications...'), findsOneWidget);
+      expect(find.text('Camera Application'), findsOneWidget);
+      expect(find.text('Social Application'), findsOneWidget);
+      expect(find.text('Game Application'), findsOneWidget);
     });
 
-    testWidgets('filters apps based on search query', (
+    testWidgets('filters applications based on search query', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(createWidgetUnderTest());
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Apps'));
+      await tester.tap(find.text('Applications'));
       await tester.pumpAndSettle();
 
       final searchField = find.byType(TextField);
@@ -507,24 +509,27 @@ void main() {
       await tester.enterText(searchField, 'Social');
       await tester.pumpAndSettle();
 
-      expect(find.text('Social App'), findsOneWidget);
-      expect(find.text('Camera App'), findsNothing);
-      expect(find.text('Game App'), findsNothing);
+      expect(find.text('Social Application'), findsOneWidget);
+      expect(find.text('Camera Application'), findsNothing);
+      expect(find.text('Game Application'), findsNothing);
     });
 
-    testWidgets('toggling switch blocks and unblocks an app', (
+    testWidgets('toggling switch blocks and unblocks an application', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(createWidgetUnderTest());
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Apps'));
+      await tester.tap(find.text('Applications'));
       await tester.pumpAndSettle();
 
-      final cameraSwitch = find.widgetWithText(SwitchListTile, 'Camera App');
+      final cameraSwitch = find.widgetWithText(
+        SwitchListTile,
+        'Camera Application',
+      );
       expect(cameraSwitch, findsOneWidget);
 
-      // Tap to block Camera App
+      // Tap to block Camera Application
       await tester.tap(cameraSwitch);
       await tester.pumpAndSettle();
 
@@ -543,34 +548,41 @@ void main() {
       expect(blocked, isNot(contains('com.android.camera')));
     });
 
-    testWidgets('apps can be blocked but not unblocked while blocking is on', (
-      WidgetTester tester,
-    ) async {
-      await SharedPreferencesAsync().setBool('is_blocking_enabled', true);
-      await tester.pumpWidget(createWidgetUnderTest());
-      await tester.pumpAndSettle();
+    testWidgets(
+      'applications can be blocked but not unblocked while blocking is on',
+      (WidgetTester tester) async {
+        await SharedPreferencesAsync().setBool('is_blocking_enabled', true);
+        await tester.pumpWidget(createWidgetUnderTest());
+        await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Apps'));
-      await tester.pumpAndSettle();
+        await tester.tap(find.text('Applications'));
+        await tester.pumpAndSettle();
 
-      final cameraSwitch = find.widgetWithText(SwitchListTile, 'Camera App');
+        final cameraSwitch = find.widgetWithText(
+          SwitchListTile,
+          'Camera Application',
+        );
 
-      await tester.tap(cameraSwitch);
-      await tester.pumpAndSettle();
+        await tester.tap(cameraSwitch);
+        await tester.pumpAndSettle();
 
-      List<String>? blocked = await SharedPreferencesAsync().getStringList(
-        Constants.blockedAppsKey,
-      );
-      expect(blocked, contains('com.android.camera'));
+        List<String>? blocked = await SharedPreferencesAsync().getStringList(
+          Constants.blockedAppsKey,
+        );
+        expect(blocked, contains('com.android.camera'));
 
-      await tester.tap(cameraSwitch);
-      await tester.pumpAndSettle();
+        await tester.tap(cameraSwitch);
+        await tester.pumpAndSettle();
 
-      blocked = await SharedPreferencesAsync().getStringList(
-        Constants.blockedAppsKey,
-      );
-      expect(blocked, contains('com.android.camera'));
-      expect(find.text('Turn off blocking to unblock apps.'), findsOneWidget);
-    });
+        blocked = await SharedPreferencesAsync().getStringList(
+          Constants.blockedAppsKey,
+        );
+        expect(blocked, contains('com.android.camera'));
+        expect(
+          find.text('Turn off blocking to unblock applications.'),
+          findsOneWidget,
+        );
+      },
+    );
   });
 }

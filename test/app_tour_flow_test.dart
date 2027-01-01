@@ -36,15 +36,15 @@ void main() {
     'Save rule',
   ];
   const settingsSteps = [
-    'App lock',
+    'Application lock',
     'Uninstall protection',
     'Disguise mode',
     'Secure DNS Resolver',
     'Replay feature tour',
   ];
 
-  // Every tab the app switches to, in order, so a flip-flop between tabs
-  // fails the test.
+  // Every tab the application switches to, in order, so a flip-flop between
+  // tabs fails the test.
   final tabHistory = <int>[];
   void recordTab() => tabHistory.add(AppNavigationService.controller.index);
 
@@ -188,7 +188,8 @@ void main() {
     await walkTour(tester, tab: 2, steps: settingsSteps, endsTour: true);
   }
 
-  /// After the final 'Finish' the tour is over and the app stays on Settings.
+  /// After the final 'Finish' the tour is over and the application stays on
+  /// Settings.
   Future<void> expectTourEndedOnSettings(WidgetTester tester) async {
     // Give any stray finish callbacks time to fire.
     await settle(tester, seconds: 3);
@@ -241,11 +242,11 @@ void main() {
     await settle(tester);
     expect(ShowcaseView.get().isShowcaseRunning, isFalse);
 
-    final replayTile = find.widgetWithText(ListTile, 'Replay app tour');
+    final replayTile = find.widgetWithText(ListTile, 'Replay application tour');
     await tester.scrollUntilVisible(
       replayTile,
       200,
-      // The Settings page itself. The DNS text field inside it has its own
+      // The Settings page itself. The DNS text field inside it has a separate
       // scrollable, but widgets are found parent first, so .first is the page.
       scrollable: find.byType(Scrollable).first,
     );
@@ -308,7 +309,10 @@ void main() {
       await tester.tap(find.text('Settings'));
       await settle(tester);
 
-      final replayTile = find.widgetWithText(ListTile, 'Replay app tour');
+      final replayTile = find.widgetWithText(
+        ListTile,
+        'Replay application tour',
+      );
       await tester.scrollUntilVisible(
         replayTile,
         200,

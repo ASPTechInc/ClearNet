@@ -31,7 +31,7 @@
               />
         </activity>
 
-        <!-- Launcher icons. MainActivity has no icon of its own and is never
+        <!-- Launcher icons. MainActivity has no separate icon and is never
              turned off, because ClearNet opens it directly (for example for the
              blocked page). Disguise mode switches which one of these is on. -->
         <activity-alias

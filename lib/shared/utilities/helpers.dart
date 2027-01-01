@@ -3,7 +3,7 @@
 
 class AppSession {
   /// Whether the Settings lock has been passed. Kept in memory only, so it
-  /// ends when the app closes or is locked again.
+  /// ends when the application closes or is locked again.
   static bool isSettingsUnlocked = false;
 }
 

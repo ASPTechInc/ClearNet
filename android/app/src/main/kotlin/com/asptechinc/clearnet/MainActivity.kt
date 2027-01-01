@@ -27,7 +27,7 @@ import kotlin.concurrent.thread
 
 /**
  * Hosts the Flutter UI and handles method-channel calls from Dart, such as
- * starting the VPN, listing installed apps and opening system settings.
+ * starting the VPN, listing installed applications and opening system settings.
  */
 class MainActivity : FlutterActivity() {
     
@@ -42,7 +42,7 @@ class MainActivity : FlutterActivity() {
     private val NOTIFICATION_PERMISSION_REQUEST_CODE = 1003
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // No screenshots or screen recording, and a blank preview in recents.
+        // No screenshots or screen recording and a blank preview in recents.
         // Set before super.onCreate so the first frame is covered too.
         window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
         super.onCreate(savedInstanceState)
@@ -119,7 +119,7 @@ class MainActivity : FlutterActivity() {
                     }
                 }
                 "checkInitialAction" -> {
-                    // Flutter asks on startup whether the app was opened by a block
+                    // Flutter asks on startup whether the application was opened by a block
                     // event or a request to remove device admin access
                     result.success(pendingAction)
                     pendingAction = null
@@ -130,7 +130,7 @@ class MainActivity : FlutterActivity() {
                     result.success(true)
                 }
                 "getInstalledApps" -> {
-                    // Installed apps for the app-blocking screen
+                    // Installed applications for the app-blocking screen
                     val apps = getInstalledApps()
                     result.success(apps)
                 }
@@ -202,7 +202,7 @@ class MainActivity : FlutterActivity() {
                 }
                 "closeApp" -> {
                     // Ends the activity and removes it from recents, so the next
-                    // launch starts fresh (and asks for the app PIN if set)
+                    // launch starts fresh (and asks for the application PIN if set)
                     finishAndRemoveTask()
                     result.success(true)
                 }
@@ -221,7 +221,7 @@ class MainActivity : FlutterActivity() {
     }
 
     /**
-     * Returns installed non-system apps with a launcher icon, sorted by name.
+     * Returns installed non-system applications with a launcher icon, sorted by name.
      * On Android 11+ this relies on the <queries> element in the manifest.
      */
     private fun getInstalledApps(): List<Map<String, String>> {

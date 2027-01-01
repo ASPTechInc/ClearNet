@@ -38,7 +38,7 @@ What actually happened?
 
 ## Environment
 
-- App version:
+- Application version:
 - Android version:
 - Device / emulator:
 - Build variant:

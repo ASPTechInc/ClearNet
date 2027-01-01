@@ -212,7 +212,7 @@ void main() {
     });
 
     testWidgets(
-      'Replay app tour resets tour flags and jumps to Protection tab',
+      'Replay application tour resets tour flags and jumps to Protection tab',
       (WidgetTester tester) async {
         final prefs = SharedPreferencesAsync();
         await prefs.setBool('has_seen_app_tour', true);
@@ -226,7 +226,7 @@ void main() {
 
         final replayTourFinder = find.widgetWithText(
           ListTile,
-          'Replay app tour',
+          'Replay application tour',
         );
         await tester.scrollUntilVisible(
           replayTourFinder,
@@ -246,7 +246,7 @@ void main() {
       },
     );
 
-    /// Saves a hashed app PIN and sets the two switches' stored state.
+    /// Saves a hashed application PIN and sets the two switches' stored state.
     Future<void> seedLocks(
       WidgetTester tester, {
       required bool appLock,
@@ -286,57 +286,64 @@ void main() {
         .widget<SwitchListTile>(find.widgetWithText(SwitchListTile, title))
         .value;
 
-    testWidgets('Lock settings cannot be turned on until Set app PIN is on', (
-      WidgetTester tester,
-    ) async {
-      await showSecurity(tester);
+    testWidgets(
+      'Lock settings cannot be turned on until Set application PIN is on',
+      (WidgetTester tester) async {
+        await showSecurity(tester);
 
-      await tester.tap(
-        find.widgetWithText(SwitchListTile, 'Lock settings with PIN'),
-      );
-      await tester.pump();
+        await tester.tap(
+          find.widgetWithText(SwitchListTile, 'Lock settings with PIN'),
+        );
+        await tester.pump();
 
-      expect(find.text('Turn on "Set app PIN" first'), findsOneWidget);
-      expect(find.text('Set App PIN'), findsNothing);
-      expect(switchValue(tester, 'Lock settings with PIN'), isFalse);
-      expect(
-        await SharedPreferencesAsync().getBool(Constants.lockSettingsKey),
-        isNot(isTrue),
-      );
-    });
+        expect(
+          find.text('Turn on "Set application PIN" first'),
+          findsOneWidget,
+        );
+        expect(find.text('Set Application PIN'), findsNothing);
+        expect(switchValue(tester, 'Lock settings with PIN'), isFalse);
+        expect(
+          await SharedPreferencesAsync().getBool(Constants.lockSettingsKey),
+          isNot(isTrue),
+        );
+      },
+    );
 
-    testWidgets('Lock settings can be turned on once Set app PIN is on', (
-      WidgetTester tester,
-    ) async {
-      await seedLocks(tester, appLock: true);
-      await showSecurity(tester);
+    testWidgets(
+      'Lock settings can be turned on once Set application PIN is on',
+      (WidgetTester tester) async {
+        await seedLocks(tester, appLock: true);
+        await showSecurity(tester);
 
-      await tester.tap(
-        find.widgetWithText(SwitchListTile, 'Lock settings with PIN'),
-      );
-      await tester.pumpAndSettle();
+        await tester.tap(
+          find.widgetWithText(SwitchListTile, 'Lock settings with PIN'),
+        );
+        await tester.pumpAndSettle();
 
-      expect(switchValue(tester, 'Lock settings with PIN'), isTrue);
-      expect(
-        await SharedPreferencesAsync().getBool(Constants.lockSettingsKey),
-        isTrue,
-      );
-    });
+        expect(switchValue(tester, 'Lock settings with PIN'), isTrue);
+        expect(
+          await SharedPreferencesAsync().getBool(Constants.lockSettingsKey),
+          isTrue,
+        );
+      },
+    );
 
-    testWidgets('Set app PIN stays on while Lock settings is on', (
+    testWidgets('Set application PIN stays on while Lock settings is on', (
       WidgetTester tester,
     ) async {
       await seedLocks(tester, appLock: true, lockSettings: true);
-      await showSecurity(tester, title: 'Set app PIN');
+      await showSecurity(tester, title: 'Set application PIN');
 
-      await tester.tap(find.widgetWithText(SwitchListTile, 'Set app PIN'));
+      await tester.tap(
+        find.widgetWithText(SwitchListTile, 'Set application PIN'),
+      );
       await tester.pump();
 
       expect(
         find.text('Turn off "Lock settings with PIN" first'),
         findsOneWidget,
       );
-      expect(switchValue(tester, 'Set app PIN'), isTrue);
+      expect(switchValue(tester, 'Set application PIN'), isTrue);
       expect(
         await const FlutterSecureStorage().read(
           key: Constants.appLockEnabledKey,
@@ -345,43 +352,50 @@ void main() {
       );
     });
 
-    testWidgets('Set app PIN can be turned off when Lock settings is off', (
+    testWidgets(
+      'Set application PIN can be turned off when Lock settings is off',
+      (WidgetTester tester) async {
+        await seedLocks(tester, appLock: true);
+        await showSecurity(tester, title: 'Set application PIN');
+
+        await tester.tap(
+          find.widgetWithText(SwitchListTile, 'Set application PIN'),
+        );
+        await tester.pumpAndSettle();
+
+        expect(switchValue(tester, 'Set application PIN'), isFalse);
+        expect(
+          await const FlutterSecureStorage().read(
+            key: Constants.appLockEnabledKey,
+          ),
+          'false',
+        );
+      },
+    );
+
+    testWidgets('Set application PIN opens a dialog with PIN and Confirm PIN', (
       WidgetTester tester,
     ) async {
-      await seedLocks(tester, appLock: true);
-      await showSecurity(tester, title: 'Set app PIN');
+      await showSecurity(tester, title: 'Set application PIN');
 
-      await tester.tap(find.widgetWithText(SwitchListTile, 'Set app PIN'));
-      await tester.pumpAndSettle();
-
-      expect(switchValue(tester, 'Set app PIN'), isFalse);
-      expect(
-        await const FlutterSecureStorage().read(
-          key: Constants.appLockEnabledKey,
-        ),
-        'false',
+      await tester.tap(
+        find.widgetWithText(SwitchListTile, 'Set application PIN'),
       );
-    });
-
-    testWidgets('Set app PIN opens a dialog with PIN and Confirm PIN', (
-      WidgetTester tester,
-    ) async {
-      await showSecurity(tester, title: 'Set app PIN');
-
-      await tester.tap(find.widgetWithText(SwitchListTile, 'Set app PIN'));
       await tester.pumpAndSettle();
 
       expect(find.byType(AlertDialog), findsOneWidget);
-      expect(find.text('Set App PIN'), findsOneWidget);
+      expect(find.text('Set Application PIN'), findsOneWidget);
       expect(find.byKey(const Key('set_pin_field')), findsOneWidget);
       expect(find.byKey(const Key('confirm_pin_field')), findsOneWidget);
     });
 
-    testWidgets('Set App PIN dialog rejects PINs that do not match', (
+    testWidgets('Set Application PIN dialog rejects PINs that do not match', (
       WidgetTester tester,
     ) async {
-      await showSecurity(tester, title: 'Set app PIN');
-      await tester.tap(find.widgetWithText(SwitchListTile, 'Set app PIN'));
+      await showSecurity(tester, title: 'Set application PIN');
+      await tester.tap(
+        find.widgetWithText(SwitchListTile, 'Set application PIN'),
+      );
       await tester.pumpAndSettle();
 
       await tester.enterText(
@@ -400,38 +414,42 @@ void main() {
       expect(await PinService.hasPin(Constants.appPinKey), isFalse);
     });
 
-    testWidgets('Set App PIN dialog saves the PIN and turns app lock on', (
-      WidgetTester tester,
-    ) async {
-      await showSecurity(tester, title: 'Set app PIN');
-      await tester.tap(find.widgetWithText(SwitchListTile, 'Set app PIN'));
-      await tester.pumpAndSettle();
+    testWidgets(
+      'Set Application PIN dialog saves the PIN and turns application lock on',
+      (WidgetTester tester) async {
+        await showSecurity(tester, title: 'Set application PIN');
+        await tester.tap(
+          find.widgetWithText(SwitchListTile, 'Set application PIN'),
+        );
+        await tester.pumpAndSettle();
 
-      await tester.enterText(
-        find.byKey(const Key('set_pin_field')),
-        '123456789',
-      );
-      await tester.enterText(
-        find.byKey(const Key('confirm_pin_field')),
-        '123456789',
-      );
-      // Hashing runs in a real isolate, which the fake clock does not wait for
-      await tester.runAsync(() async {
-        await tester.tap(find.text('Save'));
-        await Future<void>.delayed(const Duration(milliseconds: 500));
-      });
-      await tester.pumpAndSettle();
+        await tester.enterText(
+          find.byKey(const Key('set_pin_field')),
+          '123456789',
+        );
+        await tester.enterText(
+          find.byKey(const Key('confirm_pin_field')),
+          '123456789',
+        );
+        // Hashing runs in a real isolate, which the fake clock does not wait
+        // for
+        await tester.runAsync(() async {
+          await tester.tap(find.text('Save'));
+          await Future<void>.delayed(const Duration(milliseconds: 500));
+        });
+        await tester.pumpAndSettle();
 
-      expect(find.byType(AlertDialog), findsNothing);
-      expect(find.text('App PIN set successfully'), findsOneWidget);
-      expect(switchValue(tester, 'Set app PIN'), isTrue);
-      expect(
-        await tester.runAsync(
-          () => PinService.verifyPin(Constants.appPinKey, '123456789'),
-        ),
-        isTrue,
-      );
-    });
+        expect(find.byType(AlertDialog), findsNothing);
+        expect(find.text('Application PIN set successfully'), findsOneWidget);
+        expect(switchValue(tester, 'Set application PIN'), isTrue);
+        expect(
+          await tester.runAsync(
+            () => PinService.verifyPin(Constants.appPinKey, '123456789'),
+          ),
+          isTrue,
+        );
+      },
+    );
 
     /// Fills in the set-PIN dialog with [pin] twice and saves it.
     Future<void> saveInDialog(WidgetTester tester, String pin) async {
@@ -457,79 +475,85 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    testWidgets('Change app PIN asks for the current and new PIN in a dialog', (
-      WidgetTester tester,
-    ) async {
-      await seedLocks(tester, appLock: true);
-      await showSecurity(tester, title: 'Set app PIN');
-      await tapTile(tester, 'Change app PIN');
+    testWidgets(
+      'Change application PIN asks for the current and new PIN in a dialog',
+      (WidgetTester tester) async {
+        await seedLocks(tester, appLock: true);
+        await showSecurity(tester, title: 'Set application PIN');
+        await tapTile(tester, 'Change application PIN');
 
-      expect(find.byType(AlertDialog), findsOneWidget);
-      expect(find.text('Change App PIN'), findsOneWidget);
-      await tester.enterText(
-        find.byKey(const Key('current_pin_field')),
-        '123456789',
-      );
-      await saveInDialog(tester, '111122223');
+        expect(find.byType(AlertDialog), findsOneWidget);
+        expect(find.text('Change Application PIN'), findsOneWidget);
+        await tester.enterText(
+          find.byKey(const Key('current_pin_field')),
+          '123456789',
+        );
+        await saveInDialog(tester, '111122223');
 
-      expect(find.byType(AlertDialog), findsNothing);
-      expect(find.text('App PIN changed successfully'), findsOneWidget);
-      expect(
-        await tester.runAsync(
-          () => PinService.verifyPin(Constants.appPinKey, '111122223'),
-        ),
-        isTrue,
-      );
-    });
+        expect(find.byType(AlertDialog), findsNothing);
+        expect(
+          find.text('Application PIN changed successfully'),
+          findsOneWidget,
+        );
+        expect(
+          await tester.runAsync(
+            () => PinService.verifyPin(Constants.appPinKey, '111122223'),
+          ),
+          isTrue,
+        );
+      },
+    );
 
-    testWidgets('Change app PIN keeps the old PIN if the current is wrong', (
-      WidgetTester tester,
-    ) async {
-      await seedLocks(tester, appLock: true);
-      await showSecurity(tester, title: 'Set app PIN');
-      await tapTile(tester, 'Change app PIN');
+    testWidgets(
+      'Change application PIN keeps the old PIN if the current is wrong',
+      (WidgetTester tester) async {
+        await seedLocks(tester, appLock: true);
+        await showSecurity(tester, title: 'Set application PIN');
+        await tapTile(tester, 'Change application PIN');
 
-      await tester.enterText(
-        find.byKey(const Key('current_pin_field')),
-        '999999999',
-      );
-      await saveInDialog(tester, '111122223');
+        await tester.enterText(
+          find.byKey(const Key('current_pin_field')),
+          '999999999',
+        );
+        await saveInDialog(tester, '111122223');
 
-      expect(find.byType(AlertDialog), findsOneWidget);
-      expect(find.text('Incorrect PIN'), findsOneWidget);
-      expect(
-        await tester.runAsync(
-          () => PinService.verifyPin(Constants.appPinKey, '123456789'),
-        ),
-        isTrue,
-      );
-    });
+        expect(find.byType(AlertDialog), findsOneWidget);
+        expect(find.text('Incorrect PIN'), findsOneWidget);
+        expect(
+          await tester.runAsync(
+            () => PinService.verifyPin(Constants.appPinKey, '123456789'),
+          ),
+          isTrue,
+        );
+      },
+    );
 
-    testWidgets('Change app PIN rejects a new PIN equal to the current PIN', (
-      WidgetTester tester,
-    ) async {
-      await seedLocks(tester, appLock: true);
-      await showSecurity(tester, title: 'Set app PIN');
-      await tapTile(tester, 'Change app PIN');
+    testWidgets(
+      'Change application PIN rejects a new PIN equal to the current PIN',
+      (WidgetTester tester) async {
+        await seedLocks(tester, appLock: true);
+        await showSecurity(tester, title: 'Set application PIN');
+        await tapTile(tester, 'Change application PIN');
 
-      await tester.enterText(
-        find.byKey(const Key('current_pin_field')),
-        '123456789',
-      );
-      await saveInDialog(tester, '123456789');
+        await tester.enterText(
+          find.byKey(const Key('current_pin_field')),
+          '123456789',
+        );
+        await saveInDialog(tester, '123456789');
 
-      expect(find.byType(AlertDialog), findsOneWidget);
-      expect(
-        find.text('New PIN must be different from\nthe current PIN'),
-        findsOneWidget,
-      );
-      expect(find.text('App PIN changed successfully'), findsNothing);
-    });
+        expect(find.byType(AlertDialog), findsOneWidget);
+        expect(
+          find.text('New PIN must be different from\nthe current PIN'),
+          findsOneWidget,
+        );
+        expect(find.text('Application PIN changed successfully'), findsNothing);
+      },
+    );
 
     testWidgets('Uninstall PIN is set in a dialog after the warning', (
       WidgetTester tester,
     ) async {
-      await showSecurity(tester, title: 'Set app PIN');
+      await showSecurity(tester, title: 'Set application PIN');
       await tapTile(tester, 'Uninstall PIN');
 
       expect(find.text('Set permanent PIN'), findsOneWidget);
@@ -550,11 +574,11 @@ void main() {
       );
     });
 
-    testWidgets('Uninstall PIN cannot be the same as the app PIN', (
+    testWidgets('Uninstall PIN cannot be the same as the application PIN', (
       WidgetTester tester,
     ) async {
       await seedLocks(tester, appLock: true);
-      await showSecurity(tester, title: 'Set app PIN');
+      await showSecurity(tester, title: 'Set application PIN');
       await tapTile(tester, 'Uninstall PIN');
       await tester.tap(find.text('Proceed'));
       await tester.pumpAndSettle();
@@ -563,43 +587,44 @@ void main() {
 
       expect(find.byType(AlertDialog), findsOneWidget);
       expect(
-        find.text('PIN must be different from\nthe app PIN'),
+        find.text('PIN must be different from\nthe application PIN'),
         findsOneWidget,
       );
       expect(await PinService.hasPin(Constants.uninstallPinKey), isFalse);
     });
 
-    testWidgets('Change app PIN rejects a new PIN equal to the uninstall PIN', (
-      WidgetTester tester,
-    ) async {
-      await seedLocks(tester, appLock: true);
-      await tester.runAsync(
-        () => PinService.savePin(Constants.uninstallPinKey, '987654321'),
-      );
-      await showSecurity(tester, title: 'Set app PIN');
-      await tapTile(tester, 'Change app PIN');
-
-      await tester.enterText(
-        find.byKey(const Key('current_pin_field')),
-        '123456789',
-      );
-      await saveInDialog(tester, '987654321');
-
-      expect(find.byType(AlertDialog), findsOneWidget);
-      expect(
-        find.text('PIN must be different from\nthe uninstall PIN'),
-        findsOneWidget,
-      );
-      expect(
+    testWidgets(
+      'Change application PIN rejects a new PIN equal to the uninstall PIN',
+      (WidgetTester tester) async {
+        await seedLocks(tester, appLock: true);
         await tester.runAsync(
-          () => PinService.verifyPin(Constants.appPinKey, '123456789'),
-        ),
-        isTrue,
-      );
-    });
+          () => PinService.savePin(Constants.uninstallPinKey, '987654321'),
+        );
+        await showSecurity(tester, title: 'Set application PIN');
+        await tapTile(tester, 'Change application PIN');
+
+        await tester.enterText(
+          find.byKey(const Key('current_pin_field')),
+          '123456789',
+        );
+        await saveInDialog(tester, '987654321');
+
+        expect(find.byType(AlertDialog), findsOneWidget);
+        expect(
+          find.text('PIN must be different from\nthe uninstall PIN'),
+          findsOneWidget,
+        );
+        expect(
+          await tester.runAsync(
+            () => PinService.verifyPin(Constants.appPinKey, '123456789'),
+          ),
+          isTrue,
+        );
+      },
+    );
 
     testWidgets(
-      'Clear content dialog opens and clears blocklist & blocked apps '
+      'Clear content dialog opens and clears blocklist & blocked applications '
       'on confirm',
       (WidgetTester tester) async {
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -639,7 +664,8 @@ void main() {
         expect(
           find.text(
             'This will remove all items from blocked websites, keywords, '
-            'whitelist and unselect all blocked apps. The built-in blocklist '
+            'whitelist and unselect all blocked applications. The built-in '
+            'blocklist '
             'of adult domains still applies.'
             '\n\nDo you want to proceed?',
           ),
@@ -723,7 +749,7 @@ void main() {
       },
     );
 
-    testWidgets('Privacy policy dialog opens in-app offline view', (
+    testWidgets('Privacy policy dialog opens in-application offline view', (
       WidgetTester tester,
     ) async {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -761,7 +787,7 @@ void main() {
       expect(find.text('Offline Privacy Policy Content'), findsOneWidget);
     });
 
-    testWidgets('Licence dialog opens in-app offline view', (
+    testWidgets('Licence dialog opens in-application offline view', (
       WidgetTester tester,
     ) async {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -798,7 +824,7 @@ void main() {
       expect(find.text('MIT License Content'), findsOneWidget);
     });
 
-    testWidgets('Source code dialog opens in-app offline view', (
+    testWidgets('Source code dialog opens in-application offline view', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(
@@ -832,7 +858,7 @@ void main() {
       );
     });
 
-    testWidgets('Donate dialog opens in-app offline view', (
+    testWidgets('Donate dialog opens in-application offline view', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(

@@ -209,7 +209,7 @@ class SafeVpnService : VpnService(), Runnable {
 
     /**
      * Called when the system takes the VPN away, usually because another VPN
-     * app was started (Android only runs one VPN at a time). DNS filtering
+     * application was started (Android only runs one VPN at a time). DNS filtering
      * stops, so the user is told rather than left thinking they're protected.
      */
     override fun onRevoke() {

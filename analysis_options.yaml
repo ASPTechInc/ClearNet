@@ -5,7 +5,7 @@
 # IDEs (https://dart.dev/tools#ides-and-editors). The analyser can also be
 # invoked from the command line by running `flutter analyze`.
 
-# The following line activates a set of recommended lints for Flutter apps,
+# The following line activates a set of recommended lints for Flutter applications,
 # packages and plugins designed to encourage good coding practices.
 #
 # To preview the proposed changes: dart fix --dry-run

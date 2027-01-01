@@ -67,7 +67,7 @@ void main() {
     });
   });
 
-  group('Is app lock on', () {
+  group('Is application lock on', () {
     test('is off by default', () async {
       expect(await AppLockService.isLockEnabled(), isFalse);
     });
@@ -87,11 +87,11 @@ void main() {
   });
 
   group('Delay after leaving', () {
-    test('is null when app lock is off', () async {
+    test('is null when application lock is off', () async {
       expect(await AppLockService.delayAfterLeaving(), isNull);
     });
 
-    test('is the chosen delay when app lock is on', () async {
+    test('is the chosen delay when application lock is on', () async {
       await turnOnAppLock();
       await AppLockService.setTimeoutSeconds(60);
       expect(

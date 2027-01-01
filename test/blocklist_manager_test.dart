@@ -237,7 +237,7 @@ void main() {
       );
     });
 
-    test('backupFileName uses app name, date and time', () {
+    test('backupFileName uses application name, date and time', () {
       expect(
         BlocklistManager.backupFileName(DateTime(2026, 1, 4, 9, 5, 7)),
         'clearnet-backup-20260104-090507.backup',

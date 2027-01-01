@@ -11,11 +11,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 // Project imports:
 import 'package:clearnet/shared/utilities/constants.dart';
 
-/// Removes a forgotten app PIN after a waiting period. Used when no uninstall
-/// PIN is set; otherwise the uninstall PIN resets the app PIN straight away.
+/// Removes a forgotten application PIN after a waiting period. Used when no
+/// uninstall PIN is set; otherwise the uninstall PIN resets the application PIN
+/// straight away.
 ///
 /// The wait means a forgotten PIN can be recovered, but not on impulse to get
-/// past the lock. Entering the right app PIN cancels the request.
+/// past the lock. Entering the right application PIN cancels the request.
 class AppPinResetService {
   static const Duration waitPeriod = Duration(hours: 24);
 
@@ -32,7 +33,7 @@ class AppPinResetService {
     return millis == null ? null : DateTime.fromMillisecondsSinceEpoch(millis);
   }
 
-  /// When the app PIN will be removed or null if there's no request.
+  /// When the application PIN will be removed or null if there's no request.
   static Future<DateTime?> resetsAt() async =>
       (await requestedAt())?.add(waitPeriod);
 
@@ -48,8 +49,8 @@ class AppPinResetService {
   static Future<void> cancel() =>
       _storage.delete(key: Constants.appPinResetRequestedKey);
 
-  /// Removes the app PIN if the wait is over, turning off app lock and the
-  /// settings lock, which both rely on it. Returns true if it did.
+  /// Removes the application PIN if the wait is over, turning off application
+  /// lock and the settings lock, which both rely on it. Returns true if it did.
   static Future<bool> completeIfDue() async {
     final due = await resetsAt();
     if (due == null || now().isBefore(due)) return false;

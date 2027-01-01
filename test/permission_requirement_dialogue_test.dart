@@ -23,7 +23,7 @@ void main() {
               description: 'Test Description',
               initialButtonText: 'Enable service',
               clickedButtonText: 'Confirm enabling',
-              exitButtonText: 'Exit app',
+              exitButtonText: 'Exit application',
               onActionPressed: () async {},
               onCheckPermission: () async => false,
               onExitPressed: () {},
@@ -36,7 +36,7 @@ void main() {
       expect(find.text('Test Title'), findsOneWidget);
       expect(find.text('Test Description'), findsOneWidget);
       expect(find.text('Enable service'), findsOneWidget);
-      expect(find.text('Exit app'), findsOneWidget);
+      expect(find.text('Exit application'), findsOneWidget);
     });
 
     testWidgets('changes button text to Confirm enabling after tap', (
@@ -52,7 +52,7 @@ void main() {
               description: 'Enable Accessibility',
               initialButtonText: 'Enable service',
               clickedButtonText: 'Confirm enabling',
-              exitButtonText: 'Exit app',
+              exitButtonText: 'Exit application',
               onActionPressed: () async {
                 actionPressed = true;
               },
@@ -71,7 +71,7 @@ void main() {
       expect(find.text('Confirm enabling'), findsOneWidget);
       expect(
         find.textContaining(
-          'Once enabled in settings, return to this app '
+          'Once enabled in settings, return to this application '
           'or tap "Confirm enabling"',
         ),
         findsOneWidget,
@@ -89,7 +89,7 @@ void main() {
               description: 'Enable Accessibility',
               initialButtonText: 'Enable service',
               clickedButtonText: 'Confirm enabling',
-              exitButtonText: 'Exit app',
+              exitButtonText: 'Exit application',
               onActionPressed: () async {},
               onCheckPermission: () async => false,
               onExitPressed: () {},
@@ -133,7 +133,7 @@ void main() {
                       description: 'Enable Accessibility',
                       initialButtonText: 'Enable service',
                       clickedButtonText: 'Confirm enabling',
-                      exitButtonText: 'Exit app',
+                      exitButtonText: 'Exit application',
                       onActionPressed: () async {},
                       onCheckPermission: () async => permissionGranted,
                       onExitPressed: () => Navigator.pop(context, false),
@@ -186,7 +186,7 @@ void main() {
                         description: 'Enable Accessibility',
                         initialButtonText: 'Enable service',
                         clickedButtonText: 'Confirm enabling',
-                        exitButtonText: 'Exit app',
+                        exitButtonText: 'Exit application',
                         onActionPressed: () async {},
                         onCheckPermission: () async => permissionGranted,
                         onExitPressed: () => Navigator.pop(context, false),

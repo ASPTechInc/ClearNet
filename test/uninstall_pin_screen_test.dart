@@ -58,7 +58,7 @@ void main() {
     await submit(tester, '111111111');
 
     expect(closed(), isTrue);
-    // The protected system screens are allowed before the app closes
+    // The protected system screens are allowed before the application closes
     final methods = systemCalls.map((call) => call.method).toList();
     expect(methods, containsAllInOrder(['allowProtectedScreens', 'closeApp']));
   });
@@ -81,7 +81,9 @@ void main() {
     expect(find.text('Enter Uninstall PIN'), findsOneWidget);
   });
 
-  testWidgets('does not accept the app PIN', (WidgetTester tester) async {
+  testWidgets('does not accept the application PIN', (
+    WidgetTester tester,
+  ) async {
     await savePins(tester);
     await tester.pumpWidget(const MaterialApp(home: UninstallPinScreen()));
     await tester.pumpAndSettle();

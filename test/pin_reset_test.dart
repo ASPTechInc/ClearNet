@@ -58,7 +58,9 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('Forgot PIN is offered for the app PIN only', (tester) async {
+  testWidgets('Forgot PIN is offered for the application PIN only', (
+    tester,
+  ) async {
     await showPad(tester);
     expect(find.byKey(const Key('forgot_pin_button')), findsOneWidget);
 
@@ -66,7 +68,9 @@ void main() {
     expect(find.byKey(const Key('forgot_pin_button')), findsNothing);
   });
 
-  testWidgets('The uninstall PIN lets a new app PIN be set', (tester) async {
+  testWidgets('The uninstall PIN lets a new application PIN be set', (
+    tester,
+  ) async {
     await savePin(tester, Constants.appPinKey, '123456789');
     await savePin(tester, Constants.uninstallPinKey, '987654321');
     await showPad(tester);
@@ -97,7 +101,7 @@ void main() {
     );
   });
 
-  testWidgets('A wrong uninstall PIN does not reset the app PIN', (
+  testWidgets('A wrong uninstall PIN does not reset the application PIN', (
     tester,
   ) async {
     await savePin(tester, Constants.appPinKey, '123456789');
@@ -120,7 +124,7 @@ void main() {
     await showPad(tester);
 
     await tapForgot(tester);
-    expect(find.text('Reset app PIN?'), findsOneWidget);
+    expect(find.text('Reset application PIN?'), findsOneWidget);
     await tester.tap(find.text('Start 24-hour wait'));
     await tester.pumpAndSettle();
 
@@ -130,27 +134,28 @@ void main() {
     expect(await PinService.hasPin(Constants.appPinKey), isTrue);
   });
 
-  testWidgets('Once the wait is over the app PIN is removed and it unlocks', (
-    tester,
-  ) async {
-    await savePin(tester, Constants.appPinKey, '123456789');
-    await storage.write(key: Constants.appLockEnabledKey, value: 'true');
-    await SharedPreferencesAsync().setBool(Constants.lockSettingsKey, true);
-    await AppPinResetService.request();
-    AppPinResetService.now = () =>
-        DateTime.now().add(const Duration(hours: 24, minutes: 1));
+  testWidgets(
+    'Once the wait is over the application PIN is removed and it unlocks',
+    (tester) async {
+      await savePin(tester, Constants.appPinKey, '123456789');
+      await storage.write(key: Constants.appLockEnabledKey, value: 'true');
+      await SharedPreferencesAsync().setBool(Constants.lockSettingsKey, true);
+      await AppPinResetService.request();
+      AppPinResetService.now = () =>
+          DateTime.now().add(const Duration(hours: 24, minutes: 1));
 
-    await showPad(tester);
+      await showPad(tester);
 
-    expect(unlocked, 1);
-    expect(await PinService.hasPin(Constants.appPinKey), isFalse);
-    expect(await storage.read(key: Constants.appLockEnabledKey), 'false');
-    expect(
-      await SharedPreferencesAsync().getBool(Constants.lockSettingsKey),
-      isFalse,
-    );
-    expect(await AppPinResetService.requestedAt(), isNull);
-  });
+      expect(unlocked, 1);
+      expect(await PinService.hasPin(Constants.appPinKey), isFalse);
+      expect(await storage.read(key: Constants.appLockEnabledKey), 'false');
+      expect(
+        await SharedPreferencesAsync().getBool(Constants.lockSettingsKey),
+        isFalse,
+      );
+      expect(await AppPinResetService.requestedAt(), isNull);
+    },
+  );
 
   testWidgets('The PIN is kept before the wait is over', (tester) async {
     await savePin(tester, Constants.appPinKey, '123456789');
@@ -164,7 +169,7 @@ void main() {
     expect(await PinService.hasPin(Constants.appPinKey), isTrue);
   });
 
-  testWidgets('Entering the right app PIN cancels a requested reset', (
+  testWidgets('Entering the right application PIN cancels a requested reset', (
     tester,
   ) async {
     await savePin(tester, Constants.appPinKey, '123456789');

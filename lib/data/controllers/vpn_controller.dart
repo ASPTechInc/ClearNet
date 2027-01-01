@@ -52,7 +52,7 @@ class VpnController {
     await platform.invokeMethod('removeWhitelist', {'whitelist': whitelist});
   }
 
-  /// Number of domains in the bundled adult blocklist, or null if it could
+  /// Number of domains in the bundled adult blocklist or null if it could
   /// not be loaded
   static Future<int?> getBundledBlocklistSize() async {
     try {

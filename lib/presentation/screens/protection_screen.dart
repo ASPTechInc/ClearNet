@@ -27,7 +27,7 @@ class ProtectionScreen extends StatefulWidget {
 
 class _ProtectionScreenState extends State<ProtectionScreen>
     with WidgetsBindingObserver {
-  // Declare keys for app tour
+  // Declare keys for application tour
   final GlobalKey _protectionSwitchKey = GlobalKey();
   final GlobalKey _activityCardKey = GlobalKey();
   Timer? _tourTimer;
@@ -51,7 +51,7 @@ class _ProtectionScreenState extends State<ProtectionScreen>
     ProtectionPauseController.statusNotifier.addListener(_onPauseChanged);
     unawaited(_loadData());
 
-    // Attempt starting the app tour once the initial frame is drawn
+    // Attempt starting the application tour once the initial frame is drawn
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _checkAndStartAppTour();
     });
@@ -129,7 +129,8 @@ class _ProtectionScreenState extends State<ProtectionScreen>
 
     final isEnabled = await _prefs.getBool('is_blocking_enabled') ?? false;
     unawaited(ProtectionPauseController.getStatus());
-    // The VPN does not survive a reboot or app update, so restart it if needed
+    // The VPN does not survive a reboot or application update, so restart it if
+    // needed
     if (isEnabled) unawaited(VpnController.startVpn());
 
     if (!mounted) return;
@@ -299,7 +300,7 @@ class _ProtectionScreenState extends State<ProtectionScreen>
                                 'afterwards.'
                           : _isBlockingEnabled
                           ? 'Your device is protected.'
-                          : 'Websites and apps are not being blocked.',
+                          : 'Websites and applications are not being blocked.',
                       style: const TextStyle(fontSize: 12),
                     ),
                   ],
@@ -326,7 +327,7 @@ class _ProtectionScreenState extends State<ProtectionScreen>
                     title: 'Daily blocking statistics',
                     description:
                         'View real-time daily statistics of blocked '
-                        'websites and apps. The weekly and monthly '
+                        'websites and applications. The weekly and monthly '
                         'statistics are also available.',
                     child: _buildActivityCard(),
                   ),
@@ -381,7 +382,7 @@ class _ProtectionScreenState extends State<ProtectionScreen>
                 _buildStatItem(
                   Icons.apps,
                   _appsBlocked,
-                  'Apps',
+                  'Applications',
                   _weeklyApps,
                   _monthlyApps,
                 ),

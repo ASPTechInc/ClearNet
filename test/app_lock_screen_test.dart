@@ -36,7 +36,7 @@ Future<void> submit(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-/// Moves the app to the background or back, as Android would.
+/// Moves the application to the background or back, as Android would.
 Future<void> setLifecycle(WidgetTester tester, AppLifecycleState state) async {
   tester.binding.handleAppLifecycleStateChanged(state);
   await tester.pumpAndSettle();
@@ -65,7 +65,8 @@ void main() {
         );
   });
 
-  /// Saves [pin] as the app PIN (hashed) and turns app lock on or off.
+  /// Saves [pin] as the application PIN (hashed) and turns application lock on
+  /// or off.
   Future<void> setAppPin(
     WidgetTester tester, {
     String pin = '123456789',
@@ -87,45 +88,46 @@ void main() {
   bool closedApp() => methodLog.any((call) => call.method == 'closeApp');
 
   group('AppLockScreen Tests', () {
-    testWidgets('shows the app straight away if no app PIN is enabled', (
-      WidgetTester tester,
-    ) async {
-      await tester.pumpWidget(createWidgetUnderTest());
-      await tester.pumpAndSettle();
-
-      expect(find.text('Home Screen'), findsOneWidget);
-    });
-
-    testWidgets('shows the number pad if App PIN set and App Lock enabled', (
-      WidgetTester tester,
-    ) async {
-      await setAppPin(tester);
-
-      await tester.pumpWidget(createWidgetUnderTest());
-      await tester.pumpAndSettle();
-
-      expect(find.byType(TextField), findsNothing);
-      expect(find.byKey(const Key('pin_key_0')), findsOneWidget);
-      expect(find.text('Enter PIN'), findsOneWidget);
-
-      await typePin(tester, '123456789');
-      await submit(tester);
-
-      expect(find.text('Home Screen'), findsOneWidget);
-    });
-
     testWidgets(
-      'shows the app straight away if the PIN is set but app lock is off',
+      'shows the application straight away if no application PIN is enabled',
       (WidgetTester tester) async {
-        await setAppPin(tester, lockEnabled: false);
-
         await tester.pumpWidget(createWidgetUnderTest());
         await tester.pumpAndSettle();
 
         expect(find.text('Home Screen'), findsOneWidget);
-        expect(find.text('Enter PIN'), findsNothing);
       },
     );
+
+    testWidgets(
+      'shows the number pad if Application PIN set and Application Lock '
+      'enabled',
+      (WidgetTester tester) async {
+        await setAppPin(tester);
+
+        await tester.pumpWidget(createWidgetUnderTest());
+        await tester.pumpAndSettle();
+
+        expect(find.byType(TextField), findsNothing);
+        expect(find.byKey(const Key('pin_key_0')), findsOneWidget);
+        expect(find.text('Enter PIN'), findsOneWidget);
+
+        await typePin(tester, '123456789');
+        await submit(tester);
+
+        expect(find.text('Home Screen'), findsOneWidget);
+      },
+    );
+
+    testWidgets('shows the application straight away if the PIN is set but '
+        'application lock is off', (WidgetTester tester) async {
+      await setAppPin(tester, lockEnabled: false);
+
+      await tester.pumpWidget(createWidgetUnderTest());
+      await tester.pumpAndSettle();
+
+      expect(find.text('Home Screen'), findsOneWidget);
+      expect(find.text('Enter PIN'), findsNothing);
+    });
 
     testWidgets('stays locked after a wrong PIN', (WidgetTester tester) async {
       await setAppPin(tester);
@@ -216,15 +218,16 @@ void main() {
       expect(await AppLockService.getTimeoutSeconds(), 0);
     });
 
-    testWidgets('closes the app as soon as the user leaves by default', (
-      WidgetTester tester,
-    ) async {
-      await unlockedApp(tester);
+    testWidgets(
+      'closes the application as soon as the user leaves by default',
+      (WidgetTester tester) async {
+        await unlockedApp(tester);
 
-      await setLifecycle(tester, AppLifecycleState.paused);
+        await setLifecycle(tester, AppLifecycleState.paused);
 
-      expect(closedApp(), isTrue);
-    });
+        expect(closedApp(), isTrue);
+      },
+    );
 
     testWidgets('waits for the chosen delay before closing', (
       WidgetTester tester,
@@ -266,11 +269,11 @@ void main() {
       expect(closedApp(), isTrue);
     });
 
-    testWidgets('locks in place if the app was not closed in time', (
+    testWidgets('locks in place if the application was not closed in time', (
       WidgetTester tester,
     ) async {
-      // closeApp is mocked here, so the app stays open as if Android had
-      // paused the timer; returning should then show the PIN screen
+      // closeApp is mocked here, so the application stays open as if Android
+      // had paused the timer; returning should then show the PIN screen
       await unlockedApp(tester);
 
       await setLifecycle(tester, AppLifecycleState.paused);
@@ -280,7 +283,7 @@ void main() {
       expect(find.text('Home Screen'), findsNothing);
     });
 
-    testWidgets('never closes the app when app lock is off', (
+    testWidgets('never closes the application when application lock is off', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(createWidgetUnderTest());
